@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>阳台与家庭储能｜本周新闻</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./review.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="./" aria-label="阳台与家庭储能新闻审核首页">储能新闻 <span>周选</span></a>
+    <span class="page-kind">独立审核页</span>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <p class="eyebrow">交互预览 · 样例新闻</p>
+        <h1 id="page-title">本周新闻</h1>
+        <p class="dek">挑出适合展示的内容。选中后可复制或下载精读清单。</p>
+      </div>
+      <div class="week-stamp" aria-live="polite">
+        <span>本期更新</span>
+        <time id="report-date">读取中</time>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="已选新闻操作">
+      <p id="selection-count" aria-live="polite">已选 0 条</p>
+      <div class="actions">
+        <button id="copy-selection" type="button" disabled>复制精读清单</button>
+        <button id="download-selection" class="secondary" type="button" disabled aria-label="下载已选新闻清单为 JSON">下载清单</button>
+        <button id="clear-selection" class="icon-button" type="button" disabled aria-label="清空选择" title="清空选择">清空</button>
+      </div>
+    </section>
+
+    <nav class="view-switch" aria-label="新闻页面视图">
+      <button id="candidate-view-button" class="view-button active" type="button" aria-pressed="true">候选新闻</button>
+      <button id="deep-view-button" class="view-button" type="button" aria-pressed="false">精读页面示例</button>
+    </nav>
+
+    <div id="status" class="status" role="status">正在载入本周新闻…</div>
+    <section id="candidate-view" aria-label="本周候选新闻">
+      <section id="article-list" class="article-list"></section>
+    </section>
+    <section id="deep-view" aria-label="精读页面示例" hidden>
+      <div class="deep-intro">
+        <div><p id="deep-eyebrow" class="eyebrow">精读预览</p><h2>精读后，重点和依据放在一起</h2></div>
+        <p>先给结论，再列原文事实、影响判断、适用边界和待核实项。</p>
+      </div>
+      <div id="deep-list" class="deep-list"></div>
+    </section>
+    <p class="privacy-note">选择保存在当前浏览器中。导出的清单用于后续精读，不会自动修改飞书日报。</p>
+  </main>
+
+  <footer>
+    <span>阳台与家庭储能新闻</span>
+    <span>原文事实以来源页面为准</span>
+  </footer>
+</body>
+</html>
