@@ -1,96 +1,13 @@
 {
-  "report_date": "2026-10-26",
-  "updated_at": "样例预览，不是正式周报",
-  "preview": true,
-  "item_count": 3,
+  "report_date": "2026-12-08",
+  "week_start": "2026-12-01",
+  "week_end": "2026-12-07",
+  "updated_at": "2026-12-08",
+  "preview": false,
+  "archive_status": "unavailable",
+  "archive_message": "上周候选未能恢复：对应的 GitHub Actions 运行没有保存候选文件，当前没有可核验的真实新闻列表。新一周运行会继续自动发布候选。",
+  "item_count": 0,
   "collection_issue_count": 0,
-  "items": [
-    {
-      "id": "pv-de-20261026-dynamic-tariffs",
-      "title": "调查：动态电价和智能电表的公众认知度上升",
-      "source": "pv magazine Deutschland",
-      "published": "2026-10-26",
-      "category": "动态电价",
-      "region": "德国",
-      "summary": "一项调查显示，超过半数受访者听说过动态电价，15%表示未来愿意使用；39%称自己了解智能电表。",
-      "meaning": "显示家庭用户对动态电价的认知正在扩大，智能电表普及仍是实际参与的重要条件。",
-      "url": "https://www.pv-magazine.de/2026/10/26/umfrage-zeigt-zunehmende-bekanntheit-von-dynamischen-stromtarifen-und-smart-metern/"
-    },
-    {
-      "id": "pv-de-20261022-mova-home-storage",
-      "title": "Mova进入德国光伏家庭储能市场",
-      "source": "pv magazine Deutschland",
-      "published": "2026-10-22",
-      "category": "竞品动态",
-      "region": "德国",
-      "summary": "Mova推出LumeGret A2000插入式储能系统，基础容量为1.92千瓦时，可扩展至9.6千瓦时，并集成逆变器和能源管理。",
-      "meaning": "新的消费电子品牌进入德国户储市场，值得继续观察其定价、渠道与系统兼容性。",
-      "url": "https://www.pv-magazine.de/2026/10/22/mova-steigt-in-den-deutschen-markt-fuer-photovoltaik-heimspeicher-ein/"
-    },
-    {
-      "id": "pv-de-20261022-grid-fees-2027",
-      "title": "德国约三分之二配电网运营商拟上调2027年网费",
-      "source": "pv magazine Deutschland",
-      "published": "2026-10-22",
-      "category": "市场数据",
-      "region": "德国",
-      "summary": "Rabot Energy对702家配电网运营商的初步数据分析显示，近三分之二计划提高2027年网费；各地区变化幅度并不一致。",
-      "meaning": "网费变化会影响家庭购电和储能收益测算，具体影响仍需结合所在地区费率判断。",
-      "url": "https://www.pv-magazine.de/2026/10/22/rabot-energy-rund-zwei-drittel-der-verteilnetzbetreiber-erhoehen-2027-die-entgelte/"
-    }
-  ],
-  "deep_reading_examples": [
-    {
-      "id": "pv-de-20261026-dynamic-tariffs",
-      "title": "调查：动态电价和智能电表的公众认知度上升",
-      "source": "pv magazine Deutschland",
-      "published": "2026-10-26",
-      "category": "动态电价",
-      "url": "https://www.pv-magazine.de/2026/10/26/umfrage-zeigt-zunehmende-bekanntheit-von-dynamischen-stromtarifen-und-smart-metern/",
-      "claim": "调查反映动态电价的社会认知已有一定基础，但“听说过”与实际采用之间仍有明显距离。",
-      "facts": [
-        "超过半数受访者表示听说过动态电价。",
-        "15%表示未来愿意使用动态电价。",
-        "39%的受访者表示了解智能电表。"
-      ],
-      "implications": "对家庭储能而言，动态电价可能增加按时段充放电的价值；但用户是否能获得收益，仍取决于智能电表安装、零售电价方案和储能控制策略是否同时到位。",
-      "caveats": [
-        "认知度和意愿调查不等同于实际签约或使用比例。",
-        "样本规模、抽样方法和调查时间需要回到原文及调查报告核对。",
-        "这组数据不能单独证明动态电价会提高家庭储能销量。"
-      ],
-      "to_verify": [
-        "调查样本量、地区覆盖和受访者结构。",
-        "15%意愿对应的问题原文、选项口径及时间范围。",
-        "智能电表认知与实际安装率是否在调查中分开统计。"
-      ],
-      "status": "版式示例：依据公开页面摘要整理，全文细节待核实"
-    },
-    {
-      "id": "pv-de-20261022-grid-fees-2027",
-      "title": "德国约三分之二配电网运营商拟上调2027年网费",
-      "source": "pv magazine Deutschland",
-      "published": "2026-10-22",
-      "category": "市场数据",
-      "url": "https://www.pv-magazine.de/2026/10/22/rabot-energy-rund-zwei-drittel-der-verteilnetzbetreiber-erhoehen-2027-die-entgelte/",
-      "claim": "Rabot Energy对702家配电网运营商的初步数据分析显示，多数运营商拟提高2027年网费，但区域差异显著。",
-      "facts": [
-        "分析对象为702家配电网运营商，数据被描述为2027年初步网费。",
-        "近三分之二的被分析运营商计划上调网费。",
-        "报道提到联邦对输电网成本补贴计划减少，以及通过全国性机制缓解部分高成本地区负担。"
-      ],
-      "implications": "居民光伏与储能的经济性会受电价构成和地区网费影响。若购电成本上升，自发自用和移峰的相对价值可能提高；但网费本身如何传导到家庭账单，要看当地费率和零售合同。",
-      "caveats": [
-        "这是企业对初步数据的分析，不等同于最终获批费率。",
-        "运营商数量占比不能直接当作覆盖家庭数量或全国平均涨幅。",
-        "不能仅凭“上调/下调”判断具体家庭账单变化，需看当地费率和用电量。"
-      ],
-      "to_verify": [
-        "702家样本占全部配电网运营商的比例及纳入规则。",
-        "上调、下调和不变的具体数量、幅度分布及地区差异。",
-        "联邦补贴变化与全国成本平衡机制分别影响哪些网费组成。"
-      ],
-      "status": "版式示例：依据公开页面摘要整理，全文细节待核实"
-    }
-  ]
+  "items": [],
+  "deep_reading_examples": []
 }

@@ -17,12 +17,12 @@
   <main>
     <section class="intro" aria-labelledby="page-title">
       <div class="intro-copy">
-        <p class="eyebrow">交互预览 · 样例新闻</p>
-        <h1 id="page-title">本周新闻</h1>
-        <p class="dek">挑出适合展示的内容。选中后可复制或下载精读清单。</p>
+        <p class="eyebrow">上周候选 · 真实周报未归档</p>
+        <h1 id="page-title">上周新闻</h1>
+        <p class="dek">勾选想精读的新闻，确认后生成请求。精读会在请求交回后开始。</p>
       </div>
       <div class="week-stamp" aria-live="polite">
-        <span>本期更新</span>
+        <span>本期范围</span>
         <time id="report-date">读取中</time>
       </div>
     </section>
@@ -30,19 +30,19 @@
     <section class="toolbar" aria-label="已选新闻操作">
       <p id="selection-count" aria-live="polite">已选 0 条</p>
       <div class="actions">
-        <button id="copy-selection" type="button" disabled>复制精读清单</button>
-        <button id="download-selection" class="secondary" type="button" disabled aria-label="下载已选新闻清单为 JSON">下载清单</button>
+        <button id="confirm-selection" type="button" disabled>确认并复制精读请求</button>
+        <button id="download-selection" class="secondary" type="button" disabled aria-label="下载已选新闻的精读请求 JSON">下载请求</button>
         <button id="clear-selection" class="icon-button" type="button" disabled aria-label="清空选择" title="清空选择">清空</button>
       </div>
     </section>
 
     <nav class="view-switch" aria-label="新闻页面视图">
-      <button id="candidate-view-button" class="view-button active" type="button" aria-pressed="true">候选新闻</button>
-      <button id="deep-view-button" class="view-button" type="button" aria-pressed="false">精读页面示例</button>
+      <button id="candidate-view-button" class="view-button active" type="button" aria-pressed="true">上周候选</button>
+      <button id="deep-view-button" class="view-button" type="button" aria-pressed="false">确认后的精读</button>
     </nav>
 
     <div id="status" class="status" role="status">正在载入本周新闻…</div>
-    <section id="candidate-view" aria-label="本周候选新闻">
+    <section id="candidate-view" aria-label="上周候选新闻">
       <section id="article-list" class="article-list"></section>
     </section>
     <section id="deep-view" aria-label="精读页面示例" hidden>
@@ -52,7 +52,7 @@
       </div>
       <div id="deep-list" class="deep-list"></div>
     </section>
-    <p class="privacy-note">选择保存在当前浏览器中。导出的清单用于后续精读，不会自动修改飞书日报。</p>
+    <p class="privacy-note">选择仅保存在当前浏览器。确认会复制精读请求；静态页面不会自行启动模型或修改飞书日报。</p>
   </main>
 
   <footer>

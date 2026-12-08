@@ -2,7 +2,7 @@ const STORAGE_KEY = "balcony-energy-weekly-review-v1";
 const list = document.querySelector("#article-list");
 const status = document.querySelector("#status");
 const count = document.querySelector("#selection-count");
-const copyButton = document.querySelector("#copy-selection");
+const confirmButton = document.querySelector("#confirm-selection");
 const downloadButton = document.querySelector("#download-selection");
 const clearButton = document.querySelector("#clear-selection");
 const candidateViewButton = document.querySelector("#candidate-view-button");
@@ -14,6 +14,7 @@ const deepEyebrow = document.querySelector("#deep-eyebrow");
 let articles = [];
 let selectedIds = new Set();
 let deepReads = [];
+let confirmedIds = [];
 
 function loadSelection() {
   try {
@@ -78,8 +79,10 @@ function renderArticle(article) {
 function selectedArticles() { return articles.filter((article) => selectedIds.has(article.id)); }
 function updateSelection() {
   const chosen = selectedArticles();
+  if (JSON.stringify(chosen.map((item) => item.id)) !== JSON.stringify(confirmedIds)) confirmedIds = [];
   count.textContent = `已选 ${chosen.length} 条`;
-  copyButton.disabled = chosen.length === 0;
+  confirmButton.disabled = chosen.length === 0;
+  confirmButton.textContent = confirmedIds.length ? "选择已变化，重新确认" : "确认并复制精读请求";
   downloadButton.disabled = chosen.length === 0;
   clearButton.disabled = chosen.length === 0;
   list.replaceChildren(...articles.map(renderArticle));
@@ -154,9 +157,14 @@ function renderPendingRead(item) {
 }
 function updateDeepView() {
   const chosen = selectedArticles();
-  deepEyebrow.textContent = chosen.length ? `精读预览 · 已选 ${chosen.length} 条` : "精读预览 · 尚未选择新闻";
+  const confirmed = confirmedIds.length > 0 && JSON.stringify(chosen.map((item) => item.id)) === JSON.stringify(confirmedIds);
+  deepEyebrow.textContent = confirmed ? `已确认 · ${chosen.length} 条待精读` : "精读预览 · 尚未确认";
   if (!chosen.length) {
-    deepList.replaceChildren(node("p", "deep-empty", "还没有选中的新闻。回到“候选新闻”勾选条目后，这里会按选择展示精读内容或待精读结构。"));
+    deepList.replaceChildren(node("p", "deep-empty", "先回到“上周候选”勾选条目。确认后，这里会显示已确认的精读请求。"));
+    return;
+  }
+  if (!confirmed) {
+    deepList.replaceChildren(node("p", "deep-empty", "所选新闻尚未确认。确认前不会开始精读。"));
     return;
   }
   const examplesById = new Map(deepReads.map((item) => [item.id, item]));
@@ -173,31 +181,39 @@ function setView(view) {
   deepViewButton.classList.toggle("active", showDeep);
   candidateViewButton.setAttribute("aria-pressed", String(!showDeep));
   deepViewButton.setAttribute("aria-pressed", String(showDeep));
-  if (showDeep) status.textContent = "精读示例用于展示结构；正式精读时会基于原文全文逐项核对。";
+  if (showDeep) status.textContent = "确认后的请求状态。把已复制的请求发回当前聊天后，才会开始核对原文全文。";
   else if (status.textContent.startsWith("精读示例用于展示结构")) status.textContent = "";
 }
 function exportPayload() {
   return {
     report_date: document.querySelector("#report-date").dateTime,
+    action: "请对以下新闻逐篇阅读原文全文，核对数据和口径，再分析其对家庭光伏与储能的影响、适用边界及待核实问题。不要只复述候选摘要。",
     selected_for_deep_reading: selectedArticles().map(({ id, title, source, published, category, region, summary, meaning, url }) => ({ id, title, source, published, category, region, summary, meaning, url })),
   };
 }
 
-copyButton.addEventListener("click", async () => {
+confirmButton.addEventListener("click", async () => {
   const payload = exportPayload();
-  const lines = payload.selected_for_deep_reading.map((item) =>
-    `- ${item.title}\n  来源：${item.source}${item.published ? `｜${item.published.slice(0, 10)}` : ""}\n  摘要：${item.summary}\n  原文：${item.url}`,
-  );
+  confirmedIds = payload.selected_for_deep_reading.map((item) => item.id);
+  const request = `${payload.action}\n\n周报日期：${payload.report_date}\n\n${payload.selected_for_deep_reading.map((item, index) => `${index + 1}. ${item.title}\n来源：${item.source}${item.published ? `｜${item.published.slice(0, 10)}` : ""}\n候选摘要：${item.summary}\n看点：${item.meaning}\n原文：${item.url}`).join("\n\n")}`;
   try {
-    await navigator.clipboard.writeText(`待精读新闻（${payload.report_date}）\n\n${lines.join("\n\n")}`);
-    status.textContent = "精读清单已复制。";
+    await navigator.clipboard.writeText(request);
+    status.textContent = "精读请求已复制。将请求发回当前聊天后，才会开始精读。";
     status.className = "status";
   } catch {
-    status.textContent = "浏览器未允许复制，请使用“下载清单”。";
+    status.textContent = "浏览器未允许复制，请下载清单并将内容发回当前聊天。";
     status.className = "status warning";
   }
+  confirmButton.textContent = "已确认 · 可再次复制请求";
+  updateDeepView();
+  setView("deep");
 });
 downloadButton.addEventListener("click", () => {
+  if (!confirmedIds.length) {
+    status.textContent = "请先确认精读请求，再下载已确认的请求。";
+    status.className = "status warning";
+    return;
+  }
   const blob = new Blob([JSON.stringify(exportPayload(), null, 2)], { type: "application/json" });
   const link = document.createElement("a");
   link.href = URL.createObjectURL(blob);
@@ -224,14 +240,16 @@ async function loadReview() {
     articles = Array.isArray(data.items) ? data.items.filter((item) => item && typeof item.id === "string") : [];
     const date = document.querySelector("#report-date");
     date.dateTime = data.report_date || "";
-    date.textContent = data.preview ? "样例新闻" : (data.report_date || "尚无周报");
+    date.textContent = data.week_start && data.week_end ? `${data.week_start} 至 ${data.week_end}` : (data.report_date || "尚无周报");
     const issues = Number(data.collection_issue_count || 0);
     status.textContent = data.preview
       ? `交互预览：以下 ${articles.length} 条为样例新闻，不代表正式周报。`
+      : data.archive_status === "unavailable"
+      ? (data.archive_message || "本期候选没有归档，暂时无法展示真实新闻。")
       : articles.length
       ? `${articles.length} 条候选新闻${issues ? `；本期有 ${issues} 个来源采集异常` : ""}`
       : "本期没有候选新闻。新一周周报准备后会在这里更新。";
-    status.className = issues ? "status warning" : "status";
+    status.className = (issues || data.archive_status === "unavailable") ? "status warning" : "status";
     selectedIds = new Set([...selectedIds].filter((id) => articles.some((article) => article.id === id)));
     saveSelection();
     updateSelection();
