@@ -26,7 +26,7 @@ function loadSelection(week = activeWeek) {
   try {
     const key = `${STORAGE_KEY_PREFIX}${week}`;
     const stored = localStorage.getItem(key);
-    const value = JSON.parse(stored ?? (week === "current" ? localStorage.getItem("balcony-energy-weekly-review-v1") : null) ?? "[]");
+    const value = JSON.parse(stored ?? localStorage.getItem("balcony-energy-weekly-review-v1") ?? "[]");
     return new Set(Array.isArray(value) ? value.filter((id) => typeof id === "string") : []);
   } catch { return new Set(); }
 }
