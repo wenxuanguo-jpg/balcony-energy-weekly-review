@@ -17,14 +17,19 @@
   <main>
     <section class="intro" aria-labelledby="page-title">
       <div class="intro-copy">
-        <p class="eyebrow">上周候选 · 真实周报未归档</p>
-        <h1 id="page-title">上周新闻</h1>
-        <p class="dek">勾选想精读的新闻，确认后生成请求。精读会在请求交回后开始。</p>
+        <p class="eyebrow">每周候选归档</p>
+        <h1 id="page-title">阳台与家庭储能新闻</h1>
+        <p class="dek">回看每周候选，勾选并确认后生成精读请求。</p>
       </div>
       <div class="week-stamp" aria-live="polite">
         <span>本期范围</span>
         <time id="report-date">读取中</time>
       </div>
+    </section>
+
+    <section class="archive-bar" aria-label="历史周报">
+      <label for="week-select">查看周报</label>
+      <select id="week-select" disabled><option>载入历史期…</option></select>
     </section>
 
     <section class="toolbar" aria-label="已选新闻操作">

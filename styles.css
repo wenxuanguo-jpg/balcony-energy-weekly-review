@@ -29,6 +29,10 @@ h1 { margin: 0; font-size: 34px; line-height: 1.2; font-weight: 720; }
 .dek { margin: 12px 0 0; color: var(--muted); }
 .week-stamp { min-width: 136px; color: var(--muted); font-size: 13px; text-align: right; }
 .week-stamp time { display: block; color: var(--ink); font-size: 15px; font-weight: 650; }
+.archive-bar { display: flex; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.archive-bar label { color: var(--muted); font-size: 13px; font-weight: 650; }
+.archive-bar select { min-width: min(100%, 320px); min-height: 38px; padding: 6px 32px 6px 10px; border: 1px solid var(--line); border-radius: 4px; background: white; color: var(--ink); font: inherit; font-size: 13px; }
+.archive-bar select:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .toolbar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; background: #f7f9f6; border-bottom: 1px solid var(--line); }
 .toolbar p { margin: 0; color: var(--muted); font-weight: 650; white-space: nowrap; }
 .actions { display: flex; align-items: center; gap: 8px; }
@@ -85,6 +89,8 @@ footer { display: flex; justify-content: space-between; gap: 12px; padding: 18px
   .intro { align-items: start; padding-top: 31px; }
   h1 { font-size: 29px; }
   .week-stamp { min-width: 92px; }
+  .archive-bar { align-items: stretch; flex-direction: column; gap: 6px; }
+  .archive-bar select { width: 100%; }
   .toolbar { align-items: flex-start; flex-direction: column; padding: 12px 0; }
   .actions { width: 100%; gap: 6px; }
   .actions button { flex: 1; padding-inline: 8px; }

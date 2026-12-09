@@ -1,4 +1,4 @@
-const STORAGE_KEY = "balcony-energy-weekly-review-v1";
+const STORAGE_KEY_PREFIX = "balcony-energy-weekly-review-v1:";
 const list = document.querySelector("#article-list");
 const status = document.querySelector("#status");
 const count = document.querySelector("#selection-count");
@@ -11,18 +11,26 @@ const candidateView = document.querySelector("#candidate-view");
 const deepView = document.querySelector("#deep-view");
 const deepList = document.querySelector("#deep-list");
 const deepEyebrow = document.querySelector("#deep-eyebrow");
+const weekSelect = document.querySelector("#week-select");
 let articles = [];
 let selectedIds = new Set();
 let deepReads = [];
 let confirmedIds = [];
+let activeWeek = "current";
 
-function loadSelection() {
+const unavailableWeeks = [
+  { report_date: "2026-12-01", week_start: "2026-12-01", week_end: "2026-12-07", unavailable: true },
+];
+
+function loadSelection(week = activeWeek) {
   try {
-    const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    const key = `${STORAGE_KEY_PREFIX}${week}`;
+    const stored = localStorage.getItem(key);
+    const value = JSON.parse(stored ?? (week === "current" ? localStorage.getItem("balcony-energy-weekly-review-v1") : null) ?? "[]");
     return new Set(Array.isArray(value) ? value.filter((id) => typeof id === "string") : []);
   } catch { return new Set(); }
 }
-function saveSelection() { localStorage.setItem(STORAGE_KEY, JSON.stringify([...selectedIds])); }
+function saveSelection() { localStorage.setItem(`${STORAGE_KEY_PREFIX}${activeWeek}`, JSON.stringify([...selectedIds])); }
 function node(tag, className, text) {
   const item = document.createElement(tag);
   if (className) item.className = className;
@@ -232,7 +240,27 @@ deepViewButton.addEventListener("click", () => setView("deep"));
 async function loadReview() {
   selectedIds = loadSelection();
   try {
-    const response = await fetch("./data/review.json", { cache: "no-store" });
+    const indexResponse = await fetch("./data/archive-index.json", { cache: "no-store" });
+    const index = indexResponse.ok ? await indexResponse.json() : { weeks: [] };
+    const weeks = [...(Array.isArray(index.weeks) ? index.weeks : []), ...unavailableWeeks]
+      .sort((a, b) => b.report_date.localeCompare(a.report_date));
+    const current = weeks.find((week) => !week.unavailable);
+    const options = weeks.map((week) => {
+      const option = document.createElement("option");
+      option.value = week.unavailable ? `unavailable:${week.report_date}` : week.report_date;
+      option.textContent = `${week.week_start} 至 ${week.week_end}${week.unavailable ? " · 档案不可恢复" : ` · ${week.item_count} 条`}`;
+      return option;
+    });
+    if (!current) {
+      const option = document.createElement("option");
+      option.value = "current";
+      option.textContent = "当前候选";
+      options.unshift(option);
+    }
+    weekSelect.replaceChildren(...options);
+    weekSelect.disabled = weeks.length === 0;
+    const selectedPath = current ? `./data/archive/${current.report_date}.json` : "./data/review.json";
+    const response = await fetch(selectedPath, { cache: "no-store" });
     if (!response.ok) throw new Error("unavailable");
     const data = await response.json();
     deepReads = Array.isArray(data.deep_reading_examples) ? data.deep_reading_examples : [];
@@ -250,6 +278,11 @@ async function loadReview() {
       ? `${articles.length} 条候选新闻${issues ? `；本期有 ${issues} 个来源采集异常` : ""}`
       : "本期没有候选新闻。新一周周报准备后会在这里更新。";
     status.className = (issues || data.archive_status === "unavailable") ? "status warning" : "status";
+    if (current) {
+      activeWeek = current.report_date;
+      weekSelect.value = current.report_date;
+      selectedIds = loadSelection(activeWeek);
+    }
     selectedIds = new Set([...selectedIds].filter((id) => articles.some((article) => article.id === id)));
     saveSelection();
     updateSelection();
@@ -258,4 +291,42 @@ async function loadReview() {
     status.className = "status warning";
   }
 }
+
+weekSelect.addEventListener("change", async () => {
+  if (weekSelect.value.startsWith("unavailable:")) {
+    activeWeek = weekSelect.value;
+    selectedIds = loadSelection(activeWeek);
+    articles = [];
+    deepReads = [];
+    document.querySelector("#report-date").dateTime = "";
+    document.querySelector("#report-date").textContent = "2026-12-01 至 2026-12-07";
+    status.textContent = "该周候选没有被历史任务保存，无法恢复；此处不会用其他新闻补档。";
+    status.className = "status warning";
+    confirmedIds = [];
+    updateSelection();
+    return;
+  }
+  try {
+    const response = await fetch(`./data/archive/${weekSelect.value}.json`, { cache: "no-store" });
+    if (!response.ok) throw new Error("unavailable");
+    const data = await response.json();
+    activeWeek = weekSelect.value;
+    selectedIds = loadSelection(activeWeek);
+    articles = Array.isArray(data.items) ? data.items.filter((item) => item && typeof item.id === "string") : [];
+    deepReads = Array.isArray(data.deep_reading_examples) ? data.deep_reading_examples : [];
+    const date = document.querySelector("#report-date");
+    date.dateTime = data.report_date || "";
+    date.textContent = data.week_start && data.week_end ? `${data.week_start} 至 ${data.week_end}` : (data.report_date || "尚无周报");
+    const issues = Number(data.collection_issue_count || 0);
+    status.textContent = `${articles.length} 条历史候选${issues ? `；本期有 ${issues} 个来源采集异常` : ""}`;
+    status.className = issues ? "status warning" : "status";
+    selectedIds = new Set([...selectedIds].filter((id) => articles.some((article) => article.id === id)));
+    saveSelection();
+    confirmedIds = [];
+    updateSelection();
+  } catch {
+    status.textContent = "无法载入所选周报归档。";
+    status.className = "status warning";
+  }
+});
 loadReview();
