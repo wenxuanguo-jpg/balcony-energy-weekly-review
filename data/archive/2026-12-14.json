@@ -1,0 +1,144 @@
+{
+  "report_date": "2026-12-14",
+  "week_start": "2026-12-07",
+  "week_end": "2026-12-13",
+  "updated_at": "2026-12-14T12:13+08:00",
+  "preview": false,
+  "item_count": 12,
+  "collection_issue_count": 1,
+  "items": [
+    {
+      "id": "aa2517b6588539046c9d",
+      "title": "Fox ESS 加强在荷兰电池市场的地位：“信任始于良好的产品和连续性”",
+      "source": "Solar Magazine",
+      "published": "Fri, 11 Dec 2026 07:21:42 GMT",
+      "category": "产品发布",
+      "region": "荷兰",
+      "summary": "据 InfoLink 报道，2026 年前 3 季度，Fox ESS 在欧洲家用电池供应量中排名第一。比荷卢经济联盟售前工程师 Henk Lin 解释了该公司希望如何进一步扩大其在比荷卢经济联盟的地位。具体参数、价格和上市时间请以原文为准。",
+      "meaning": "关注容量、功率、价格、上市区域及是否适配阳台或家庭场景。",
+      "url": "https://solarmagazine.nl/nieuws-zonne-energie/i45572/fox-ess-versterkt-positie-op-de-nederlandse-batterijmarkt-vertrouwen-begint-met-goede-producten-en-continuiteit"
+    },
+    {
+      "id": "375e4e11a749e6bbd408",
+      "title": "Stiebel Eltron 推出输出功率为 5-7 kW 的室内丙烷热泵",
+      "source": "pv magazine Global（区域补充）",
+      "published": "Fri, 11 Dec 2026 05:28:10 +0000",
+      "category": "产品发布",
+      "region": "全球/未标注",
+      "summary": "... 热泵管理器 (WPM) 是标准配置。 wpnext 热泵可以通过网关集成到能源管理系统中，并且还将支持 EEBus 通信...Stiebel Eltron 推出输出功率为 5-7 kW 的室内丙烷热泵的帖子首先出现在光伏杂志 Glo具体参数、价格和上市时间请以原文为准。",
+      "meaning": "关注容量、功率、价格、上市区域及是否适配阳台或家庭场景。",
+      "url": "https://www.pv-magazine.com/2026/12/11/stiebel-eltron-unveils-indoor-propane-heat-pumps-with-5-7-kw-output/"
+    },
+    {
+      "id": "06b977ee6bede986ab35",
+      "title": "“废除净额结算计划后，社会租户仍然受益”",
+      "source": "Solar Magazine",
+      "published": "Sat, 12 Dec 2026 05:31:30 GMT",
+      "category": "上网卖电",
+      "region": "荷兰",
+      "summary": "Norm 首席商务官 Wouter Speelman 表示，在净额结算计划之后，太阳能电池板仍然可以为社会租户带来好处。 “但这需要住房协会做出艰难的选择。”具体参数、价格和上市时间请以原文为准。",
+      "meaning": "关注家庭设备参与聚合交易和直接售电的可行性。",
+      "url": "https://solarmagazine.nl/nieuws-zonne-energie/i45578/nog-steeds-voordeel-voor-sociale-huurder-na-afschaffing-salderingsregeling"
+    },
+    {
+      "id": "4a935f21033bde9097ff",
+      "title": "忘记仪表上的零：使用家用电池从阳光明媚到高峰",
+      "source": "EnergieNerds",
+      "published": "Mon, 07 Dec 2026 09:48:04 +0000",
+      "category": "上网卖电",
+      "region": "荷兰",
+      "summary": "入网后：从太阳到峰值 · 忘记 NOM — 从 2027 年 1 月 1 日起，标准的零仪表转向是错误的策略。我们的方法被称为“从太阳到巅峰”。忘记电表上的零：使用家用电池从太阳到峰值的消息首先出现在能源迷身上。具体参数、价格和上市时间请以原文为准。",
+      "meaning": "关注家庭设备参与聚合交易和直接售电的可行性。",
+      "url": "https://energienerds.nl/index.php/2026/12/07/thuisbatterij-na-saldering-van-zon-naar-piek"
+    },
+    {
+      "id": "aa1a6c3bcb9f610c75f7",
+      "title": "来自绿色电力收入的热泵和光伏发电资金",
+      "source": "Solarserver",
+      "published": "Thu, 10 Dec 2026 09:30:00 +0000",
+      "category": "家庭能源管理",
+      "region": "德国",
+      "summary": "科隆能源供应商 SE Sauber Energie GmbH & Co. KG 表示，截至 2026 年，该公司已为其资助计划中的 200 多个项目提供了超过 325,000 欧元的资金。该公司表示，使用 Sauber Energie 电价具体参数、价格和上市时间请以原文为准。",
+      "meaning": "体现储能与光伏、热泵、充电桩及第三方接口的联动能力。",
+      "url": "https://www.solarserver.de/2026/12/10/sauber-energie-foerderung-fuer-waermepumpen-und-pv/"
+    },
+    {
+      "id": "c651b8ff5ca0e8ddbec7",
+      "title": "注册的私人光伏系统增加了 57%",
+      "source": "Solarserver",
+      "published": "Tue, 08 Dec 2026 11:30:00 +0000",
+      "category": "上网卖电",
+      "region": "德国",
+      "summary": "2026年9月和2026年10月，全国注册私人光伏系统88,938个。菲斯曼气候解决方案公司的一项评估表明了这一点，根据该评估，与去年同期相比，全额上网的数量有所增加，而新注册的份额却有所下降。照片：吉多·布罗尔具体参数、价格和上市时间请以原文为准。",
+      "meaning": "关注家庭设备参与聚合交易和直接售电的可行性。",
+      "url": "https://www.solarserver.de/2026/12/08/private-pv-anlagen-anteil-der-volleinspeiser-sinkt/"
+    },
+    {
+      "id": "ac711314cfd83f15fa78",
+      "title": "Hoymiles HiBattery 1920 AC 与 HYXI Halo – 实用比较",
+      "source": "EnergieNerds",
+      "published": "Wed, 09 Dec 2026 10:10:56 +0000",
+      "category": "竞品动态",
+      "region": "荷兰",
+      "summary": "Hoymiles HiBattery 1920 AC 或 HYXI Halo：哪种家用电池最适合您的情况？在 Energienerds，我们对这两种系统都有自己的实用测量方法。因此，我们的目光超出了制造商的规格。两者都是交流家用电池，用于在具体参数、价格和上市时间请以原文为准。",
+      "meaning": "用于跟踪友商产品、渠道、价格和软件生态变化。",
+      "url": "https://energienerds.nl/index.php/thuisbatterij-vergelijken/hoymiles-hibattery-1920-ac-vs-hyxi-halo"
+    },
+    {
+      "id": "27fcca9f4ebd17e8f3f7",
+      "title": "Hyxi Halo 与 EcoFlow Stream AC 5000 – 实际比较",
+      "source": "EnergieNerds",
+      "published": "Wed, 09 Dec 2026 10:07:39 +0000",
+      "category": "竞品动态",
+      "region": "荷兰",
+      "summary": "Hyxi Halo 或 EcoFlow Stream AC 5000：哪种家用电池最适合您的情况？在 Energienerds，我们对这两种系统都有自己的实用测量方法。因此，我们的目光超出了制造商的规格。两者都是交流家用电池，用于在现有装置具体参数、价格和上市时间请以原文为准。",
+      "meaning": "用于跟踪友商产品、渠道、价格和软件生态变化。",
+      "url": "https://energienerds.nl/index.php/thuisbatterij-vergelijken/hyxi-halo-vs-ecoflow-stream-ac-5000"
+    },
+    {
+      "id": "570c9791b4c4a32d3a4e",
+      "title": "家庭储能竞品相关动态",
+      "source": "EnergieNerds",
+      "published": "Wed, 09 Dec 2026 09:55:15 +0000",
+      "category": "竞品动态",
+      "region": "荷兰",
+      "summary": "Indevolt SolidFlex 2000 ECO 或 Jackery SolarVault 3 Pro Max AC：哪种家用电池最适合您的情况？在 Energienerds，我们对这两种系统都有自己的实用测量方法。因此，我们的目光超具体参数、价格和时间请以原文链接为准。",
+      "meaning": "用于跟踪友商产品、渠道、价格和软件生态变化。",
+      "url": "https://energienerds.nl/index.php/thuisbatterij-vergelijken/indevolt-solidflex-2000-eco-vs-jackery-solarvault-3-pro-max-ac"
+    },
+    {
+      "id": "d8159d89c5580d445ecb",
+      "title": "德国杜塞尔多夫 2026 年可持续解决方案的主要收获",
+      "source": "pv magazine Global（区域补充）",
+      "published": "Mon, 07 Dec 2026 12:47:00 +0000",
+      "category": "政策法规",
+      "region": "德国",
+      "summary": "...以及整个房屋控制 Sigenergy 展示了其 SigenMate 阳台电池和 SigenStor 家用电池如何在一个控制器下协同工作。控制器在每个充电和放电时进行协调，...德国杜塞尔多夫 2026 年可持续解决方案的关键要点首先出具体参数、价格和上市时间请以原文为准。",
+      "meaning": "可能改变安装、并网、租赁住房和产品认证要求。",
+      "url": "https://www.pv-magazine.com/2026/12/07/key-takeaways-from-sustainable-solutions-2026-in-dusseldorf-germany/"
+    },
+    {
+      "id": "eeace766225d271f31f3",
+      "title": "Energienerds 推出家用电池的独立实用比较",
+      "source": "EnergieNerds",
+      "published": "Wed, 09 Dec 2026 12:49:08 +0000",
+      "category": "竞品动态",
+      "region": "荷兰",
+      "summary": "选择帮助·实践比较·一对一——除了我们广泛的家用电池数据库之外，我们还引入了独立的一对一实践比较。 Energienerds 介绍家用电池的独立实际比较的消息首次出现在 Energienerds 上。具体参数、价格和上市时间请以原文为准。",
+      "meaning": "用于跟踪友商产品、渠道、价格和软件生态变化。",
+      "url": "https://energienerds.nl/index.php/2026/12/09/thuisbatterij-praktijkvergelijkingen-energienerds"
+    },
+    {
+      "id": "dd2ac54b26f46cd8ffaa",
+      "title": "“家用电池双重能源税的退税不应取决于您的能源供应商”",
+      "source": "Solar Magazine",
+      "published": "Sat, 12 Dec 2026 05:31:00 GMT",
+      "category": "竞品动态",
+      "region": "荷兰",
+      "summary": "能源供应商Sunergy呼吁能源部门不要将家用电池能源税的退税与电力合同挂钩。否则想要转换的客户就会错过这一好处。具体参数、价格和上市时间请以原文为准。",
+      "meaning": "用于跟踪友商产品、渠道、价格和软件生态变化。",
+      "url": "https://solarmagazine.nl/nieuws-zonne-energie/i45577/teruggave-dubbele-energiebelasting-op-thuisbatterij-mag-niet-afhangen-van-je-energieleverancier"
+    }
+  ],
+  "deep_reading_examples": []
+}
