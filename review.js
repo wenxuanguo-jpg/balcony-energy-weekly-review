@@ -15,6 +15,9 @@ const weekSelect = document.querySelector("#week-select");
 let articles = [];
 let selectedIds = new Set();
 let deepReads = [];
+let deepReadFileLoaded = false;
+let candidateStatusText = "";
+let candidateStatusClass = "status";
 let confirmedIds = [];
 let activeWeek = "current";
 
@@ -102,6 +105,8 @@ function renderDeepRead(item) {
   const heading = document.createElement("div");
   const meta = node("div", "meta");
   meta.append(node("span", "tag", item.category), node("span", "", item.source), node("time", "", item.published));
+  if (item.region) meta.append(node("span", "", item.region));
+  if (item.relevance) meta.append(node("span", "", item.relevance));
   heading.append(meta, node("h3", "", item.title));
   const sourceUrl = safeUrl(item.url);
   if (sourceUrl) {
@@ -164,6 +169,13 @@ function renderPendingRead(item) {
   return article;
 }
 function updateDeepView() {
+  if (deepReadFileLoaded) {
+    deepEyebrow.textContent = `本周精读 · ${deepReads.length} 篇`;
+    deepList.replaceChildren(...(deepReads.length
+      ? deepReads.map(renderDeepRead)
+      : [node("p", "deep-empty", "本周精读文件里还没有篇目。")]));
+    return;
+  }
   const chosen = selectedArticles();
   const confirmed = confirmedIds.length > 0 && JSON.stringify(chosen.map((item) => item.id)) === JSON.stringify(confirmedIds);
   deepEyebrow.textContent = confirmed ? `已确认 · ${chosen.length} 条待精读` : "精读预览 · 尚未确认";
@@ -189,8 +201,50 @@ function setView(view) {
   deepViewButton.classList.toggle("active", showDeep);
   candidateViewButton.setAttribute("aria-pressed", String(!showDeep));
   deepViewButton.setAttribute("aria-pressed", String(showDeep));
-  if (showDeep) status.textContent = "确认后的请求状态。把已复制的请求发回当前聊天后，才会开始核对原文全文。";
-  else if (status.textContent.startsWith("精读示例用于展示结构")) status.textContent = "";
+  if (showDeep) {
+    status.textContent = deepReadFileLoaded
+      ? `本周精读 ${deepReads.length} 篇已完成。候选仍可勾选；确认候选不会在这些精读后面追加待精读。`
+      : "确认后的请求状态。把已复制的请求发回当前聊天后，才会开始核对原文全文。";
+    status.className = "status";
+  } else if (
+    status.textContent.startsWith("本周精读") ||
+    status.textContent.startsWith("精读请求已复制。本周精读") ||
+    status.textContent.startsWith("浏览器未允许复制，请下载清单。本周精读") ||
+    status.textContent.startsWith("确认后的请求状态") ||
+    status.textContent.startsWith("精读示例用于展示结构")
+  ) {
+    status.textContent = candidateStatusText;
+    status.className = candidateStatusClass;
+  }
+}
+function showCandidateStatus(text, className = "status") {
+  candidateStatusText = text;
+  candidateStatusClass = className;
+  if (!deepView.hidden && deepReadFileLoaded) {
+    status.textContent = `本周精读 ${deepReads.length} 篇已完成。候选仍可勾选；确认候选不会在这些精读后面追加待精读。`;
+    status.className = "status";
+    return;
+  }
+  status.textContent = text;
+  status.className = className;
+}
+async function loadDeepReads(data) {
+  deepReadFileLoaded = false;
+  const reportDate = typeof data.report_date === "string" ? data.report_date : "";
+  if (/^\d{4}-\d{2}-\d{2}$/.test(reportDate)) {
+    try {
+      const deepResponse = await fetch(`./data/deep-reading-${reportDate}.json`, { cache: "no-store" });
+      if (deepResponse.ok) {
+        const parsed = await deepResponse.json();
+        if (Array.isArray(parsed)) {
+          deepReads = parsed;
+          deepReadFileLoaded = true;
+          return;
+        }
+      }
+    } catch { /* 网络或解析失败时改用周报内示例。 */ }
+  }
+  deepReads = Array.isArray(data.deep_reading_examples) ? data.deep_reading_examples : [];
 }
 function exportPayload() {
   return {
@@ -204,17 +258,25 @@ confirmButton.addEventListener("click", async () => {
   const payload = exportPayload();
   confirmedIds = payload.selected_for_deep_reading.map((item) => item.id);
   const request = `${payload.action}\n\n周报日期：${payload.report_date}\n\n${payload.selected_for_deep_reading.map((item, index) => `${index + 1}. ${item.title}\n来源：${item.source}${item.published ? `｜${item.published.slice(0, 10)}` : ""}\n候选摘要：${item.summary}\n看点：${item.meaning}\n原文：${item.url}`).join("\n\n")}`;
+  let copied = false;
   try {
     await navigator.clipboard.writeText(request);
-    status.textContent = "精读请求已复制。将请求发回当前聊天后，才会开始精读。";
-    status.className = "status";
-  } catch {
-    status.textContent = "浏览器未允许复制，请下载清单并将内容发回当前聊天。";
-    status.className = "status warning";
-  }
+    copied = true;
+  } catch { copied = false; }
   confirmButton.textContent = "已确认 · 可再次复制请求";
   updateDeepView();
   setView("deep");
+  if (deepReadFileLoaded) {
+    status.textContent = copied
+      ? "精读请求已复制。本周精读仍只显示已完成的篇目，不会追加待精读。"
+      : "浏览器未允许复制，请下载清单。本周精读仍只显示已完成的篇目。";
+    status.className = copied ? "status" : "status warning";
+  } else {
+    status.textContent = copied
+      ? "精读请求已复制。将请求发回当前聊天后，才会开始精读。"
+      : "浏览器未允许复制，请下载清单并将内容发回当前聊天。";
+    status.className = copied ? "status" : "status warning";
+  }
 });
 downloadButton.addEventListener("click", () => {
   if (!confirmedIds.length) {
@@ -263,21 +325,22 @@ async function loadReview() {
     const response = await fetch(selectedPath, { cache: "no-store" });
     if (!response.ok) throw new Error("unavailable");
     const data = await response.json();
-    deepReads = Array.isArray(data.deep_reading_examples) ? data.deep_reading_examples : [];
-    deepList.replaceChildren(...deepReads.map(renderDeepRead));
+    await loadDeepReads(data);
     articles = Array.isArray(data.items) ? data.items.filter((item) => item && typeof item.id === "string") : [];
     const date = document.querySelector("#report-date");
     date.dateTime = data.report_date || "";
     date.textContent = data.week_start && data.week_end ? `${data.week_start} 至 ${data.week_end}` : (data.report_date || "尚无周报");
     const issues = Number(data.collection_issue_count || 0);
-    status.textContent = data.preview
-      ? `交互预览：以下 ${articles.length} 条为样例新闻，不代表正式周报。`
-      : data.archive_status === "unavailable"
-      ? (data.archive_message || "本期候选没有归档，暂时无法展示真实新闻。")
-      : articles.length
-      ? `${articles.length} 条候选新闻${issues ? `；本期有 ${issues} 个来源采集异常` : ""}`
-      : "本期没有候选新闻。新一周周报准备后会在这里更新。";
-    status.className = (issues || data.archive_status === "unavailable") ? "status warning" : "status";
+    showCandidateStatus(
+      data.preview
+        ? `交互预览：以下 ${articles.length} 条为样例新闻，不代表正式周报。`
+        : data.archive_status === "unavailable"
+        ? (data.archive_message || "本期候选没有归档，暂时无法展示真实新闻。")
+        : articles.length
+        ? `${articles.length} 条候选新闻${issues ? `；本期有 ${issues} 个来源采集异常` : ""}`
+        : "本期没有候选新闻。新一周周报准备后会在这里更新。",
+      (issues || data.archive_status === "unavailable") ? "status warning" : "status",
+    );
     if (current) {
       activeWeek = current.report_date;
       weekSelect.value = current.report_date;
@@ -287,8 +350,7 @@ async function loadReview() {
     saveSelection();
     updateSelection();
   } catch {
-    status.textContent = "暂时无法载入新闻列表，请稍后刷新。";
-    status.className = "status warning";
+    showCandidateStatus("暂时无法载入新闻列表，请稍后刷新。", "status warning");
   }
 }
 
@@ -298,10 +360,10 @@ weekSelect.addEventListener("change", async () => {
     selectedIds = loadSelection(activeWeek);
     articles = [];
     deepReads = [];
+    deepReadFileLoaded = false;
     document.querySelector("#report-date").dateTime = "";
     document.querySelector("#report-date").textContent = "2026-12-01 至 2026-12-07";
-    status.textContent = "该周候选没有被历史任务保存，无法恢复；此处不会用其他新闻补档。";
-    status.className = "status warning";
+    showCandidateStatus("该周候选没有被历史任务保存，无法恢复；此处不会用其他新闻补档。", "status warning");
     confirmedIds = [];
     updateSelection();
     return;
@@ -313,20 +375,21 @@ weekSelect.addEventListener("change", async () => {
     activeWeek = weekSelect.value;
     selectedIds = loadSelection(activeWeek);
     articles = Array.isArray(data.items) ? data.items.filter((item) => item && typeof item.id === "string") : [];
-    deepReads = Array.isArray(data.deep_reading_examples) ? data.deep_reading_examples : [];
+    await loadDeepReads(data);
     const date = document.querySelector("#report-date");
     date.dateTime = data.report_date || "";
     date.textContent = data.week_start && data.week_end ? `${data.week_start} 至 ${data.week_end}` : (data.report_date || "尚无周报");
     const issues = Number(data.collection_issue_count || 0);
-    status.textContent = `${articles.length} 条历史候选${issues ? `；本期有 ${issues} 个来源采集异常` : ""}`;
-    status.className = issues ? "status warning" : "status";
+    showCandidateStatus(
+      `${articles.length} 条历史候选${issues ? `；本期有 ${issues} 个来源采集异常` : ""}`,
+      issues ? "status warning" : "status",
+    );
     selectedIds = new Set([...selectedIds].filter((id) => articles.some((article) => article.id === id)));
     saveSelection();
     confirmedIds = [];
     updateSelection();
   } catch {
-    status.textContent = "无法载入所选周报归档。";
-    status.className = "status warning";
+    showCandidateStatus("无法载入所选周报归档。", "status warning");
   }
 });
 loadReview();
