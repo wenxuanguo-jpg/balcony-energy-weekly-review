@@ -166,20 +166,19 @@ function renderPendingRead(item) {
 function updateDeepView() {
   const chosen = selectedArticles();
   const confirmed = confirmedIds.length > 0 && JSON.stringify(chosen.map((item) => item.id)) === JSON.stringify(confirmedIds);
-  deepEyebrow.textContent = confirmed ? `已确认 · ${chosen.length} 条待精读` : "精读预览 · 尚未确认";
-  if (!chosen.length) {
-    deepList.replaceChildren(node("p", "deep-empty", "先回到“上周候选”勾选条目。确认后，这里会显示已确认的精读请求。"));
-    return;
-  }
-  if (!confirmed) {
-    deepList.replaceChildren(node("p", "deep-empty", "所选新闻尚未确认。确认前不会开始精读。"));
-    return;
-  }
   const examplesById = new Map(deepReads.map((item) => [item.id, item]));
-  deepList.replaceChildren(...chosen.map((item) => {
-    const example = examplesById.get(item.id);
-    return example ? renderDeepRead(example) : renderPendingRead(item);
-  }));
+  const pending = confirmed ? chosen.filter((item) => !examplesById.has(item.id)).map(renderPendingRead) : [];
+  deepEyebrow.textContent = deepReads.length
+    ? `已精读 · ${deepReads.length} 篇${pending.length ? ` · 另有 ${pending.length} 篇待精读` : ""}`
+    : confirmed ? `已确认 · ${chosen.length} 条待精读` : "精读预览 · 尚未确认";
+  const content = [...deepReads.map(renderDeepRead), ...pending];
+  if (!content.length) {
+    deepList.replaceChildren(node("p", "deep-empty", chosen.length
+      ? "所选新闻尚未确认。确认前不会开始精读。"
+      : "先回到“上周候选”勾选条目。确认后，这里会显示精读结果。"));
+    return;
+  }
+  deepList.replaceChildren(...content);
 }
 function setView(view) {
   const showDeep = view === "deep";
@@ -263,7 +262,11 @@ async function loadReview() {
     const response = await fetch(selectedPath, { cache: "no-store" });
     if (!response.ok) throw new Error("unavailable");
     const data = await response.json();
-    deepReads = Array.isArray(data.deep_reading_examples) ? data.deep_reading_examples : [];
+    try {
+      const deepResponse = await fetch(`./data/deep-reading-${data.report_date}.json`, { cache: "no-store" });
+      deepReads = deepResponse.ok ? await deepResponse.json() : [];
+    } catch { deepReads = []; }
+    if (!Array.isArray(deepReads)) deepReads = [];
     deepList.replaceChildren(...deepReads.map(renderDeepRead));
     articles = Array.isArray(data.items) ? data.items.filter((item) => item && typeof item.id === "string") : [];
     const date = document.querySelector("#report-date");
@@ -313,7 +316,11 @@ weekSelect.addEventListener("change", async () => {
     activeWeek = weekSelect.value;
     selectedIds = loadSelection(activeWeek);
     articles = Array.isArray(data.items) ? data.items.filter((item) => item && typeof item.id === "string") : [];
-    deepReads = Array.isArray(data.deep_reading_examples) ? data.deep_reading_examples : [];
+    try {
+      const deepResponse = await fetch(`./data/deep-reading-${data.report_date}.json`, { cache: "no-store" });
+      deepReads = deepResponse.ok ? await deepResponse.json() : [];
+    } catch { deepReads = []; }
+    if (!Array.isArray(deepReads)) deepReads = [];
     const date = document.querySelector("#report-date");
     date.dateTime = data.report_date || "";
     date.textContent = data.week_start && data.week_end ? `${data.week_start} 至 ${data.week_end}` : (data.report_date || "尚无周报");
