@@ -1,0 +1,189 @@
+{
+  "report_date": "2026-12-14",
+  "note": "凝练预览数据。只压缩已上线精读和候选中的内容，不新增事实。",
+  "deep_reads": [
+    {
+      "id": "deep-australia-plug-in-cer-20261211",
+      "title": "澳大利亚拟制定插电式光伏与储能国家框架",
+      "original_title": "澳大利亚拟尽快制定插电式光伏与储能的国家框架",
+      "source": "pv magazine Global",
+      "published": "2026-12-11",
+      "region": "澳大利亚",
+      "category": "政策法规",
+      "url": "https://www.pv-magazine.com/2026/12/11/plug-in-solar-and-battery-national-framework-on-the-table-in-early-2027/",
+      "balcony_relevance": "高",
+      "conclusion": "州与联邦部长同意尽快制定插电式能源设备的全国安全框架，联邦计划 2027 年初向 Standards Australia 提交提案。",
+      "balcony_link": "直接针对插电式光伏和插电式电池，关系到租户和公寓住户能否合法使用。",
+      "facts": [
+        "框架要在保持适当安全要求的同时，支持全国一致的做法。",
+        "部长们同意继续研究改善租赁住房能源条件的机会。",
+        "尚未给出功率上限、插座条件或合法销售日期。"
+      ],
+      "note": "2027-07-01 是倡导组织 Solar Citizens 主张的合法化时间，不是政府决定。"
+    },
+    {
+      "id": "deep-marstek-2027-lineup-20261204",
+      "title": "Marstek 2027 家储规划：插电电池到三相 SmartBox",
+      "original_title": "Marstek 公布 2027 年家用储能规划，含三相 SmartBox 与 Venus 系列",
+      "source": "EnergieNerds",
+      "published": "2026-12-04",
+      "region": "欧洲",
+      "category": "产品发布",
+      "url": "https://energienerds.nl/index.php/2026/12/04/marstek-thuisbatterij-2027",
+      "balcony_relevance": "高",
+      "conclusion": "Marstek 展示从 2 kWh 插电电池到 10 kWh 交流电池的产品线，以及可把最多三台电池分接三相的 SmartBox。",
+      "balcony_link": "产品线从插电式交流电池起步；四款插座模式放电均为 800 W，更高功率需要相应的电气连接和保护。",
+      "facts": [
+        "Venus E Mini 2 kWh、Venus E 4.0 5 kWh、Venus E Max 10 kWh；四款插座模式放电均为 800 W。",
+        "SmartBox 最多接三台 Venus E，每台对应一相；最大配置三台 Venus E Max，合计 30 kWh、10.8 kW。",
+        "混合型 Venus E Pro 有 4 路 MPPT、光伏输入合计 2400 W，容量 2.08–12.48 kWh。"
+      ],
+      "note": "规格来自厂商活动，仍可能变化；SmartBox 的 plug-in 不代表整套可直接插普通插座，且尚无明确上市日期。"
+    },
+    {
+      "id": "deep-sigenergy-home-balcony-20261202",
+      "title": "Sigenergy 统一调度阳台储能与家庭储能",
+      "original_title": "Sigenergy 用同一套能源管理系统联合调度阳台储能与家庭储能",
+      "source": "pv magazine Deutschland",
+      "published": "2026-12-02",
+      "region": "德国",
+      "category": "产品发布",
+      "url": "https://www.pv-magazine.de/2026/12/02/sigenergy-optimiert-heim-und-balkonspeicher-gemeinsam/",
+      "balcony_relevance": "高",
+      "conclusion": "阳台储能 SigenMate 与家庭储能 SigenStor 可由同一套中央能源管理系统统一控制，避免两套设备互相充放电。",
+      "balcony_link": "直接针对阳台储能与家庭储能同户并用，阳台电池被定位为家庭储能的入门产品。",
+      "facts": [
+        "模块容量：SigenMate 每模块 2.7 kWh，SigenStor 每模块 12 kWh。",
+        "过去没有统一控制时，两套系统组合后经常互相充电或放电。",
+        "mySigen 应用统一展示光伏、用电和各电池荷电状态。"
+      ],
+      "note": "厂商发布，联合控制效果尚无独立测试数据。"
+    },
+    {
+      "id": "deep-anker-solix-solarbank-max-20261214",
+      "title": "安克 SOLIX Solarbank Max 最多三台并联",
+      "original_title": "安克 SOLIX 允许 Solarbank Max 系列最多三台家用电池并联",
+      "source": "Solar Magazine",
+      "published": "2026-12-14",
+      "region": "荷兰",
+      "category": "竞品动态",
+      "url": "https://solarmagazine.nl/nieuws-zonne-energie/i45590/anker-solix-maakt-parallelle-werking-van-3-thuisbatterijen-mogelijk-met-solarbank-max-serie",
+      "balcony_relevance": "高",
+      "conclusion": "固件更新后，荷兰用户可把多台 Solarbank Max / Max AC 组成一个系统；三相住宅最多三台。",
+      "balcony_link": "已装一台的用户可加装第二、三台扩容，不必更换原系统；输出超过 800 W 需要单独回路。",
+      "facts": [
+        "三台基础容量 21 kWh；每台可用扩展电池扩到 42 kWh，总上限 126 kWh。",
+        "组合交流输出最高：Solarbank Max AC 10.5 kW，Solarbank Max 15 kW。",
+        "单相住宅可组合两台，但合计输出须在允许电流限制内。"
+      ],
+      "note": "126 kWh 是三台都扩容后的上限；规格未见独立实测。"
+    },
+    {
+      "id": "deep-uk-residential-batteries-20261214",
+      "title": "英国户用电池安装量上升，插电式电池尚未纳入新规",
+      "original_title": "英国户用电池安装量上升，数据截至 2026 年 7 月",
+      "source": "pv magazine Global（转自 ESS News）",
+      "published": "2026-12-14",
+      "region": "英国",
+      "category": "市场动态",
+      "url": "https://www.pv-magazine.com/2026/12/14/uk-residential-batteries-are-on-a-charge/",
+      "balcony_relevance": "高",
+      "conclusion": "英国小型电池安装量持续创新高，截至 2026 年 7 月已超过 2025 年全年；插电式电池尚未纳入新的插电式光伏法规。",
+      "balcony_link": "插电式光伏已放开，但插电式电池仍待评估；Octopus 计划 2027 年起供应 2 kWh 插电电池 Nook Cube。",
+      "facts": [
+        "MCS 数据：2026 年 7 月单月安装 8788 套；3 月为 6746 套。",
+        "政府已招标，对交流输出 800 W 的插电式电池做安全和风险评估。",
+        "安克 SOLIX 称户用容量需求已从约 5 kWh 转向 10–15 kWh。"
+      ],
+      "note": "转自 ESS News 2026 年 9 月特刊，安装数据截至 2026 年 7 月。"
+    },
+    {
+      "id": "deep-france-fit-termination-proposal-20261205",
+      "title": "法国拟提前终止约 3.7 GW 光伏旧上网电价合同",
+      "original_title": "法国拟提前终止约 3.7 GW 光伏项目的旧版上网电价合同",
+      "source": "pv magazine Global",
+      "published": "2026-12-05",
+      "region": "法国",
+      "category": "政策法规",
+      "url": "https://www.pv-magazine.com/2026/12/05/france-seeks-to-terminate-feed-in-tariff-contracts-for-3-7-gw-of-solar/",
+      "balcony_relevance": "中",
+      "conclusion": "法国拟在 2027 年预算案中提前终止部分 2006、2010 年签订的 20 年光伏购电合同，约 22.5 万个项目、合计 3.7 GW。",
+      "balcony_link": "间接相关：旧固定购电合同若终止，含住宅在内的项目需重新考虑自用和储能；报道未评估家庭电池影响。",
+      "facts": [
+        "拟终止时间：≥500 kW 项目 2027 年 2 月，100–500 kW 项目 7 月，<100 kW 项目 11 月。",
+        "这些合同目前每年给国家带来约 18 亿欧元成本。",
+        "行业组织 SER 呼吁参议员否决。"
+      ],
+      "note": "截至报道仍是 2027 年预算案提案，不是已生效政策。"
+    },
+    {
+      "id": "deep-exovolt-mypv-20261202",
+      "title": "印度 Exovolt 收购奥地利光伏制热公司 my-PV",
+      "original_title": "印度 Exovolt Energy 收购奥地利 my-PV 多数股权",
+      "source": "pv magazine Global",
+      "published": "2026-12-02",
+      "region": "印度、奥地利",
+      "category": "企业动态",
+      "url": "https://www.pv-magazine.com/2026/12/02/exovolt-energy-acquires-majority-stake-in-austrian-pv-heating-firm-my-pv/",
+      "balcony_relevance": "低",
+      "conclusion": "Exovolt Energy 收购 my-PV 多数股权；my-PV 把屋顶光伏余电导入热水器或热泵，以热水形式储存。",
+      "balcony_link": "原文未提阳台光伏或储能，只涉及屋顶光伏余电制热。",
+      "facts": [
+        "这是 Exovolt 的第一笔收购；交易金额和持股比例未披露。",
+        "my-PV 保留品牌、团队和奥地利总部，累计供货超过 25 万套。",
+        "my-PV 软件支持动态电价，可在电价较低时加热生活热水。"
+      ],
+      "note": ""
+    }
+  ],
+  "candidate_short": {
+    "48fe745729df09e6de9e": {
+      "title": "Pylontech 推出 16 kWh 家用电池 Fidus Battery Plus",
+      "point": "推出 16 kWh 低压家用电池 Fidus Battery Plus。"
+    },
+    "375e4e11a749e6bbd408": {
+      "title": "Stiebel Eltron 推出 5–7 kW 室内丙烷热泵",
+      "point": "5–7 kW 室内丙烷热泵，可经网关接入能源管理系统。"
+    },
+    "06b977ee6bede986ab35": {
+      "title": "取消净计量后，社会租赁户仍将受益",
+      "point": "净计量取消后，社会住房租户装光伏仍可能受益。"
+    },
+    "bcfb7adea178999f838d": {
+      "title": "英国户用电池正在升温",
+      "point": "英国户用电池安装量上升；插电式电池未纳入新规。"
+    },
+    "0774053607d3ff9a02a9": {
+      "title": "Sungrow PowerHarbor 帮荷兰家庭应对净计量结束",
+      "point": "PowerHarbor 一体机面向荷兰净计量结束，充电功率最高为逆变器额定功率的 160%。"
+    },
+    "4a935f21033bde9097ff": {
+      "title": "净计量之后：用家用电池从光伏走向用电高峰",
+      "point": "净计量结束后，主张用家用电池从光伏自用转向覆盖用电高峰。"
+    },
+    "aa1a6c3bcb9f610c75f7": {
+      "title": "用绿色电力收入补贴热泵和光伏",
+      "point": "科隆能源供应商资助热泵和光伏，200 多个项目超过 32.5 万欧元。"
+    },
+    "c651b8ff5ca0e8ddbec7": {
+      "title": "德国登记的私人光伏系统增加 57%",
+      "point": "德国 9–10 月登记私人光伏 88,938 座，同比增加 57%。"
+    },
+    "ac711314cfd83f15fa78": {
+      "title": "禾迈 HiBattery 1920 AC 与 HYXI Halo 实测对比",
+      "point": "两款交流家用电池的实测对比。"
+    },
+    "27fcca9f4ebd17e8f3f7": {
+      "title": "HYXI Halo 与 EcoFlow Stream AC 5000 实测对比",
+      "point": "两款交流家用电池的实测对比。"
+    },
+    "570c9791b4c4a32d3a4e": {
+      "title": "Indevolt SolidFlex 2000 ECO 与 Jackery SolarVault 3 Pro Max AC 实测对比",
+      "point": "两款交流家用电池的实测对比。"
+    },
+    "9aadb21be4d91f4f9b65": {
+      "title": "安克 SOLIX Solarbank Max 系列支持 3 台家用电池并联",
+      "point": "固件更新后，多台 Solarbank Max 可作为一个储能系统运行。"
+    }
+  }
+}
