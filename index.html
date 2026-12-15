@@ -5,59 +5,73 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>阳台与家庭储能｜本周新闻</title>
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./review.js" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=condensed-20261215">
+  <script src="./review.js?v=condensed-20261215" defer></script>
 </head>
 <body>
   <header class="topbar">
-    <a class="wordmark" href="./" aria-label="阳台与家庭储能新闻审核首页">储能新闻 <span>周选</span></a>
-    <span class="page-kind">独立审核页</span>
+    <a class="wordmark" href="./" aria-label="阳台与家庭储能新闻周选首页">储能新闻 <span>周选</span></a>
+    <div class="topbar-right">
+      <label for="week-select" class="sr-only">查看周报</label>
+      <select id="week-select" disabled><option>载入历史期…</option></select>
+      
+    </div>
   </header>
 
   <main>
-    <section class="intro" aria-labelledby="page-title">
-      <div class="intro-copy">
-        <p class="eyebrow">每周候选归档</p>
-        <h1 id="page-title">阳台与家庭储能新闻</h1>
-        <p class="dek">候选可供勾选。已完成的精读在「本周精读」查看。</p>
-      </div>
-      <div class="week-stamp" aria-live="polite">
-        <span>本期范围</span>
-        <time id="report-date">读取中</time>
-      </div>
+    <section class="hero" aria-labelledby="page-title">
+      <h1 id="page-title" class="sr-only">阳台与家庭储能新闻</h1>
+      <nav class="flow" aria-label="候选与精读的关系">
+        <a href="#candidates" class="flow-node">
+          <span class="flow-num" id="flow-candidates">–</span>
+          <span class="flow-label">候选</span>
+        </a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a href="#deep" class="flow-node flow-deep">
+          <span class="flow-num" id="flow-deep">–</span>
+          <span class="flow-label">精读</span>
+        </a>
+        <ul class="flow-legend" id="flow-legend"></ul>
+      </nav>
     </section>
 
-    <section class="archive-bar" aria-label="历史周报">
-      <label for="week-select">查看周报</label>
-      <select id="week-select" disabled><option>载入历史期…</option></select>
-    </section>
+    <div id="status" class="status" role="status" hidden></div>
 
-    <section class="toolbar" aria-label="已选新闻操作">
-      <p id="selection-count" aria-live="polite">已选 0 条</p>
-      <div class="actions">
-        <button id="confirm-selection" type="button" disabled>确认并复制精读请求</button>
-        <button id="download-selection" class="secondary" type="button" disabled aria-label="下载已选新闻的精读请求 JSON">下载请求</button>
-        <button id="clear-selection" class="icon-button" type="button" disabled aria-label="清空选择" title="清空选择">清空</button>
-      </div>
-    </section>
-
-    <nav class="view-switch" aria-label="新闻页面视图">
-      <button id="candidate-view-button" class="view-button active" type="button" aria-pressed="true">上周候选</button>
-      <button id="deep-view-button" class="view-button" type="button" aria-pressed="false">本周精读</button>
-    </nav>
-
-    <div id="status" class="status" role="status">正在载入本周新闻…</div>
-    <section id="candidate-view" aria-label="上周候选新闻">
-      <section id="article-list" class="article-list"></section>
-    </section>
-    <section id="deep-view" aria-label="本周精读" hidden>
-      <div class="deep-intro">
-        <div><p id="deep-eyebrow" class="eyebrow">精读预览</p><h2>精读后，重点和依据放在一起</h2></div>
-        <p>先给结论，再列原文事实、影响判断、适用边界和待核实项。</p>
+    <section id="deep" class="deep-section-wrap" aria-labelledby="deep-title">
+      <div class="section-head">
+        <h2 id="deep-title">本周精读 <span id="deep-count" class="count-pill"></span></h2>
+        <div class="rel-legend" aria-label="阳台储能关联图例">
+          <span>阳台储能关联</span>
+          <span class="rel rel-high">高</span><span class="rel rel-mid">中</span><span class="rel rel-low">低</span>
+        </div>
       </div>
       <div id="deep-list" class="deep-list"></div>
     </section>
-    <p class="privacy-note">选择仅保存在当前浏览器。确认会复制精读请求；静态页面不会自行启动模型或修改飞书日报。</p>
+
+    <section id="candidates" class="cand-section" aria-labelledby="cand-title">
+      <div class="section-head">
+        <h2 id="cand-title">候选 <span id="cand-count" class="count-pill"></span></h2>
+        <div class="cand-legend">
+          <span><i class="dot dot-deep"></i>已精读</span>
+          <span><i class="dot dot-picked"></i>已勾选，待确认</span>
+          <span><i class="dot"></i>未选</span>
+        </div>
+      </div>
+      <div class="cand-tools">
+        <div class="filters" role="group" aria-label="筛选候选">
+          <button type="button" class="filter active" data-filter="all" aria-pressed="true">全部</button>
+          <button type="button" class="filter" data-filter="deep" aria-pressed="false">已精读</button>
+          <button type="button" class="filter" data-filter="open" aria-pressed="false">未精读</button>
+        </div>
+        <div class="actions">
+          <span id="selection-count" aria-live="polite">已选 0 条</span>
+          <button id="confirm-selection" type="button" disabled>确认并复制精读请求</button>
+          <button id="download-selection" class="secondary" type="button" disabled aria-label="下载已选新闻的精读请求 JSON">下载</button>
+          <button id="clear-selection" class="secondary" type="button" disabled>清空</button>
+        </div>
+      </div>
+      <ol id="article-list" class="cand-list"></ol>
+    </section>
   </main>
 
   <footer>
