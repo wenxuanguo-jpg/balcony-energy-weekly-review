@@ -1,0 +1,71 @@
+{
+  "report_date": "2026-12-21",
+  "week_start": "2026-12-14",
+  "week_end": "2026-12-20",
+  "updated_at": "2026-12-15T22:58:17.057775+08:00",
+  "preview": false,
+  "item_count": 5,
+  "collection_issue_count": 0,
+  "items": [
+    {
+      "id": "4519ef7db745cc129c91",
+      "title": "Marcley 和 Razo 能源 计划将电池存储和能源管理作为社区建筑供应的标准",
+      "source": "pv magazine Deutschland",
+      "published": "Tue, 15 Dec 2026 10:25:00 +0000",
+      "category": "产品发布",
+      "region": "德国",
+      "summary": "在派内的一个试点项目中，两家合作伙伴实现了光伏发电占电力消耗的 80%。在此基础上，从2027年开始，将标准建设具有存储和能源管理功能的新项目。壁箱和热泵的集成正在规划中。具体参数、价格和上市时间请以原文为准。",
+      "meaning": "关注容量、功率、价格、上市区域及是否适配阳台或家庭场景。",
+      "url": "https://www.pv-magazine.de/2026/12/15/marcley-und-razo-energy-planen-batteriespeicher-und-energiemanagement-als-standard-fuer-gemeinschaftliche-gebaeudeversorgung/",
+      "collected_on": "2026-12-15"
+    },
+    {
+      "id": "d065be2c93e672e072c1",
+      "title": "库里是英国第一家销售插电式太阳能的高街零售商",
+      "source": "pv magazine Global（区域补充）",
+      "published": "Tue, 15 Dec 2026 11:12:43 +0000",
+      "category": "产品发布",
+      "region": "英国",
+      "summary": "英国消费者可以通过送货上门或从 40 多家商店购买一模块和二模块套件。此次推出是自2026年8月插电式太阳能法规生效以来插电式太阳能套件首次出现在实体零售店。库里之后第一家销售插电式太阳能的英国高街零售商首先出现在光伏上具体参数、价格和上市时间请以原文为准。",
+      "meaning": "关注容量、功率、价格、上市区域及是否适配阳台或家庭场景。",
+      "url": "https://www.pv-magazine.com/2026/12/15/currys-first-uk-high-street-retailer-to-sell-plug-in-solar/",
+      "collected_on": "2026-12-15"
+    },
+    {
+      "id": "227335752a61ddc06228",
+      "title": "华为技术有限公司广告 LUTERRA S2：15 分钟即可使用的家庭存储 2026 年 12 月 15 日 - 光伏系统、存储、墙箱和热泵在您的家中一起生长 - 但施工现场的时间却不然。与 LUTER",
+      "source": "photovoltaik",
+      "published": "2026-12-15T09:00:00Z",
+      "category": "家庭能源管理",
+      "region": "德国",
+      "summary": "中文摘要生成失败，待人工确认。",
+      "meaning": "体现储能与光伏、热泵、充电桩及第三方接口的联动能力。",
+      "url": "https://www.photovoltaik.eu/solarspeicher/luterra-s2-heimspeicher-der-15-minuten-startklar-ist",
+      "collected_on": "2026-12-15"
+    },
+    {
+      "id": "37a7f4d29843c853e9df",
+      "title": "StromNow：电动汽车的动态电价",
+      "source": "Solarserver",
+      "published": "Tue, 15 Dec 2026 08:00:00 +0000",
+      "category": "动态电价",
+      "region": "德国",
+      "summary": "对于在家为电动汽车充电，StromNow 与供应商 Nomos 合作提供动态充电费率。与充电站相比，这可以节省一半左右的费用。照片：sharpsinn86 / stock.adobe.com具体参数、价格和上市时间请以原文为准。",
+      "meaning": "影响家庭储能的充放电策略、收益模型和App控制逻辑。",
+      "url": "https://www.solarserver.de/2026/12/15/stromnow-dynamischer-stromtarif-fuer-das-e-auto/",
+      "collected_on": "2026-12-15"
+    },
+    {
+      "id": "d2f276702b85dd9a164f",
+      "title": "Indevolt SolidFlex 3600 AC 评论：功能强大的家用电池，具有出色的仪表归零控制",
+      "source": "EnergieNerds",
+      "published": "Tue, 15 Dec 2026 12:16:48 +0000",
+      "category": "家庭能源管理",
+      "region": "荷兰",
+      "summary": "我们的结论是：4.3/5 · 4 kWh 存储 · 3680 W — Indevolt SolidFlex 3600 AC 结合了高达 3,680 W 的充电和放电功率以及出色的仪表归零控制和本地家庭助理集成。这种多功能家用电池在我们的实际具体参数、价格和上市时间请以原文为准。",
+      "meaning": "体现储能与光伏、热泵、充电桩及第三方接口的联动能力。",
+      "url": "https://energienerds.nl/index.php/2026/12/15/indevolt-solidflex-3600-ac-review",
+      "collected_on": "2026-12-15"
+    }
+  ]
+}
