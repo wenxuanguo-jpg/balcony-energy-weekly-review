@@ -2,9 +2,9 @@
   "report_date": "2026-12-21",
   "week_start": "2026-12-14",
   "week_end": "2026-12-20",
-  "updated_at": "2026-12-15T22:58:17.057775+08:00",
+  "updated_at": "2026-12-16T17:11:11.149063+08:00",
   "preview": false,
-  "item_count": 5,
+  "item_count": 11,
   "collection_issue_count": 0,
   "items": [
     {
@@ -66,6 +66,78 @@
       "meaning": "体现储能与光伏、热泵、充电桩及第三方接口的联动能力。",
       "url": "https://energienerds.nl/index.php/2026/12/15/indevolt-solidflex-3600-ac-review",
       "collected_on": "2026-12-15"
+    },
+    {
+      "id": "641d4b65f5692828eab2",
+      "title": "光伏扩张 11 月 26 日：提前效应引发小型系统的繁荣",
+      "source": "Solarserver",
+      "published": "Wed, 16 Dec 2026 08:00:00 +0000",
+      "category": "市场数据",
+      "region": "德国",
+      "summary": "EEG未来的不确定性显着增加了对10至30千瓦光伏系统的需求。零售商 EWS 预计 2027 年年初将出现下滑。图：BNetzA具体参数、价格和上市时间请以原文为准。",
+      "meaning": "可用于判断家庭储能渗透率、配置比例和渠道需求变化。",
+      "url": "https://www.solarserver.de/2026/12/16/pv-zubau-nov26-vorzieheffekte-loesen-boom-bei-kleinanlagen-aus/",
+      "collected_on": "2026-12-16"
+    },
+    {
+      "id": "116d19871ac77fcfec2c",
+      "title": "20千瓦时：光伏户储新标准？",
+      "source": "pv magazine Deutschland",
+      "published": "Wed, 16 Dec 2026 08:15:00 +0000",
+      "category": "上网卖电",
+      "region": "德国",
+      "summary": "直销中的“太阳能精细化”和其他市场趋势正在使大型家庭存储系统变得越来越有吸引力。然而，在许多联邦州，当建筑物中安装存储容量超过 20 千瓦时的电池时，防火要求更高。具体参数、价格和上市时间请以原文为准。",
+      "meaning": "关注家庭设备参与聚合交易和直接售电的可行性。",
+      "url": "https://www.pv-magazine.de/2026/12/16/20-kilowattstunden-der-neue-standard-fuer-photovoltaik-heimspeicher/",
+      "collected_on": "2026-12-16"
+    },
+    {
+      "id": "204b248ea13aa7531152",
+      "title": "StromNow 能源：新应用程序和动态电价 – 每年可减少电动汽车充电成本高达 290 欧元",
+      "source": "pv magazine Deutschland",
+      "published": "Tue, 15 Dec 2026 16:12:54 +0000",
+      "category": "动态电价",
+      "region": "德国",
+      "summary": "● StromNow Energy 在方便的时间范围内自动为家中的电动汽车充电，现在可用于 iOS 和 Android ● StromNow 与柏林能源供应商 Nomos 一起推出相关的动态电价 StromNow Dynamic ● 电动汽具体参数、价格和上市时间请以原文为准。",
+      "meaning": "影响家庭储能的充放电策略、收益模型和App控制逻辑。",
+      "url": "https://www.pv-magazine.de/unternehmensmeldungen/stromnow-energy-neue-app-und-dynamischer-stromtarif-bis-zu-290-e-im-jahr-weniger-ladekosten-beim-e-auto%c2%b9/",
+      "collected_on": "2026-12-16"
+    },
+    {
+      "id": "acd0e1287aa94ee97f24",
+      "title": "Sunshare推出用于住宅光伏应用的5 kWh电池",
+      "source": "pv magazine Global（区域补充）",
+      "published": "Wed, 16 Dec 2026 08:36:12 +0000",
+      "category": "产品发布",
+      "region": "全球/未标注",
+      "summary": "这家中国制造商推出了两个住宅电池储能系统，初始容量为 5.024 kWh，并联配置可扩展至 90 kWh。该系统配备高达 3.68 kW 的备用电源和基于人工智能的能源管理平台。 Sunshare 推出用于住宅光伏应用的 5 kWh 电池具体参数、价格和上市时间请以原文为准。",
+      "meaning": "关注容量、功率、价格、上市区域及是否适配阳台或家庭场景。",
+      "url": "https://www.pv-magazine.com/2026/12/16/sunshare-unveils-5-kwh-batteries-for-residential-pv-applications/",
+      "collected_on": "2026-12-16"
+    },
+    {
+      "id": "dc812ca55c15398898fe",
+      "title": "SolarEdge推出新型一体式家用电池Nexis，存储容量为5至80千瓦时",
+      "source": "Solar Magazine",
+      "published": "Tue, 15 Dec 2026 07:09:06 GMT",
+      "category": "政策法规",
+      "region": "荷兰",
+      "summary": "SolarEdge 推出 Nexis，这是一款一体式家用电池，可从 5 千瓦时模块化扩展至 80 千瓦时。 1 相逆变器卡在堆栈顶部，3 相逆变器松散地悬挂在旁边的墙上。具体参数、价格和上市时间请以原文为准。",
+      "meaning": "可能改变安装、并网、租赁住房和产品认证要求。",
+      "url": "https://solarmagazine.nl/nieuws-zonne-energie/i45605/solaredge-lanceert-nieuwe-all-in-one-thuisbatterij-nexis-met-opslagcapaciteit-van-5-tot-80-kilowattuur",
+      "collected_on": "2026-12-16"
+    },
+    {
+      "id": "016e76d84aabfaea23de",
+      "title": "Indevolt SolidFlex 3600 AC 与 Zendure SolarFlow Mix 4000 AC+ – 实际比较",
+      "source": "EnergieNerds",
+      "published": "Tue, 15 Dec 2026 17:48:47 +0000",
+      "category": "竞品动态",
+      "region": "荷兰",
+      "summary": "Indevolt SolidFlex 3600 AC 或 Zendure SolarFlow 4000 AC+：哪种家用电池最适合您的情况？在 Energienerds，我们对这两个系统都有自己的实用测量方法。因此，我们的目光超出了制造商的具体参数、价格和上市时间请以原文为准。",
+      "meaning": "用于跟踪友商产品、渠道、价格和软件生态变化。",
+      "url": "https://energienerds.nl/index.php/thuisbatterij-vergelijken/indevolt-solidflex-3600-ac-vs-zendure-4000-ac-plus",
+      "collected_on": "2026-12-16"
     }
   ]
 }
