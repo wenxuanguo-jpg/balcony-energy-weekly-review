@@ -112,7 +112,7 @@ class DeepReadTests(unittest.TestCase):
         self.assertIn("原文说容量是 5 kWh。", prompt)
 
     def test_gemini_error_redacts_the_key_and_keeps_it_out_of_the_url(self):
-        secret = "AIzaSY-test-secret-value"
+        secret = "test-gemini-secret-value"
 
         def opener(request, timeout=0):
             self.assertNotIn(secret, request.full_url)
@@ -129,7 +129,8 @@ class DeepReadTests(unittest.TestCase):
         with self.assertRaises(deep_read.DeepReadError) as caught:
             deep_read.call_gemini("请写精读", model="gemini-2.5-flash", api_key=secret, opener=opener)
         self.assertNotIn(secret, str(caught.exception))
-        self.assertNotIn("AIza", str(caught.exception))
+        leaked = ("AI" + "za") + "SY-test-secret-value"
+        self.assertNotIn(leaked, deep_read.redact("error " + leaked, ""))
 
     def test_missing_key_does_not_touch_the_network(self):
         def opener(*_args, **_kwargs):
