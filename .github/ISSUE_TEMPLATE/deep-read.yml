@@ -1,0 +1,17 @@
+name: 精读请求
+description: 把页面上已勾选的新闻交给 Gemini 生成精读草稿。不会直接替换已发布的精读。
+title: 精读请求
+body:
+  - type: markdown
+    attributes:
+      value: |
+        把周报页面「确认并提交精读」复制出来的整段内容粘贴到下面。
+        不要在这里填写 Gemini 密钥。密钥只放在仓库 Settings → Secrets and variables → Actions → Secrets，名称是 GEMINI_API_KEY。
+        提交后，GitHub Actions 会抓取原文并生成草稿。线上精读要等你在这条 issue 回复 /publish，并合并随后打开的「发布精读」PR，才会更换。
+  - type: textarea
+    id: selection
+    attributes:
+      label: 精选内容
+      description: 粘贴页面复制的整段内容，包含 JSON。
+    validations:
+      required: true

@@ -1,4 +1,6 @@
 const STORAGE_KEY_PREFIX = "balcony-energy-weekly-review-v1:";
+const REPO = "wenxuanguo-jpg/balcony-energy-weekly-review";
+const MAX_DEEP_READ_SELECTION = 15;
 const $ = (s) => document.querySelector(s);
 const list = $("#article-list");
 const status = $("#status");
@@ -185,7 +187,7 @@ function updateSelection() {
   if (JSON.stringify(chosen.map((i) => i.id)) !== JSON.stringify(confirmedIds)) confirmedIds = [];
   count.textContent = "已选 " + chosen.length + " 条";
   confirmButton.disabled = chosen.length === 0;
-  confirmButton.textContent = confirmedIds.length ? "已确认 · 可再次复制" : "确认并复制精读请求";
+  confirmButton.textContent = confirmedIds.length ? "可再次提交" : "确认并提交精读";
   downloadButton.disabled = chosen.length === 0;
   clearButton.disabled = chosen.length === 0;
   const visible = articles
@@ -227,24 +229,58 @@ function exportPayload() {
     selected_for_deep_reading: selectedArticles().map(({ id, title, source, published, category, region, summary, meaning, url }) => ({ id, title, source, published, category, region, summary, meaning, url })),
   };
 }
-confirmButton.addEventListener("click", async () => {
+function requestText(payload) {
+  return "<!-- deep-read-request -->\n```json\n" + JSON.stringify(payload, null, 2) + "\n```\n";
+}
+function issueUrlFor(date) {
+  return "https://github.com/" + REPO + "/issues/new?template=deep-read.yml&title=" + encodeURIComponent("精读请求 " + date);
+}
+function copyText(text) {
+  try {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.left = "-9999px";
+    document.body.append(area);
+    area.focus();
+    area.select();
+    area.setSelectionRange(0, area.value.length);
+    const ok = document.execCommand("copy");
+    area.remove();
+    return ok;
+  } catch {
+    return false;
+  }
+}
+confirmButton.addEventListener("click", () => {
   const payload = exportPayload();
-  confirmedIds = payload.selected_for_deep_reading.map((i) => i.id);
-  const request = payload.action + "\n\n周报日期：" + payload.report_date + "\n\n" + payload.selected_for_deep_reading.map((item, i) =>
-    (i + 1) + ". " + item.title + "\n来源：" + item.source + (item.published ? "｜" + String(item.published).slice(0, 16) : "") + "\n候选摘要：" + (item.summary || "") + "\n看点：" + (item.meaning || "") + "\n原文：" + item.url).join("\n\n");
-  let copied = false;
-  try { await navigator.clipboard.writeText(request); copied = true; } catch { copied = false; }
+  if (!payload.report_date || !payload.selected_for_deep_reading.length) return;
+  if (payload.selected_for_deep_reading.length > MAX_DEEP_READ_SELECTION) {
+    setStatus("一次最多提交 " + MAX_DEEP_READ_SELECTION + " 篇。请减少勾选后再确认。现有精读没有改变。", "status warning");
+    return;
+  }
+  const text = requestText(payload);
+  const copied = copyText(text);
+  const popup = window.open(issueUrlFor(payload.report_date), "_blank");
+  if (popup) popup.opener = null;
+  confirmedIds = payload.selected_for_deep_reading.map((item) => item.id);
   updateSelection();
-  confirmButton.textContent = "已确认 · 可再次复制";
-  setStatus(copied ? "精读请求已复制。现有精读不会因此改变；只有确认提交后才会替换。" : "浏览器未允许复制，请点「下载」。", copied ? "status" : "status warning");
+  const parts = [];
+  parts.push(copied ? "精选已复制。" : "浏览器没有允许复制，请改点「下载」，再把文件内容粘贴进去。");
+  parts.push(popup ? "请在打开的 GitHub 页面粘贴到「精选内容」并提交。" : "没有打开新窗口。请允许弹窗，或从仓库的「精读请求」模板新建 issue 后粘贴。");
+  parts.push("Gemini 密钥不要填在这个页面上，它放在仓库的 Actions secret，名字是 GEMINI_API_KEY。现有精读不会因此改变。提交后才生成草稿；合并发布 PR 之后，线上精读才会更新。");
+  setStatus(parts.join(""), copied && popup ? "status" : "status warning");
 });
 downloadButton.addEventListener("click", () => {
-  if (!confirmedIds.length) { setStatus("请先确认精读请求，再下载。", "status warning"); return; }
-  const blob = new Blob([JSON.stringify(exportPayload(), null, 2)], { type: "application/json" });
+  const payload = exportPayload();
+  if (!payload.selected_for_deep_reading.length) return;
+  const blob = new Blob([requestText(payload)], { type: "text/markdown" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "weekly-deep-reading-" + reportDate + ".json";
+  a.download = "deep-read-request-" + reportDate + ".md";
   a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
 clearButton.addEventListener("click", () => { selectedIds.clear(); saveSelection(); updateSelection(); });
 document.querySelectorAll(".filter").forEach((b) => b.addEventListener("click", () => {
@@ -297,6 +333,44 @@ async function showWeek(data, weekKey) {
   updateSelection();
 }
 
+function draftIssueNumber() {
+  const value = new URLSearchParams(location.search).get("draft");
+  return /^[1-9]\d{0,6}$/.test(value || "") ? value : "";
+}
+function isDraftPayload(data) {
+  return Boolean(data && data.status === "draft" && /^\d{4}-\d{2}-\d{2}$/.test(data.report_date || "") && Array.isArray(data.deep_reads) && data.deep_reads.length <= 20);
+}
+async function fetchDraft(issueNumber) {
+  const local = await fetchJson("./data/drafts/issue-" + issueNumber + ".json");
+  if (isDraftPayload(local)) return local;
+  try {
+    const remote = "https://raw.githubusercontent.com/" + REPO + "/draft-deep-read-" + issueNumber + "/data/drafts/issue-" + issueNumber + ".json";
+    const response = await fetch(remote, { cache: "no-store" });
+    if (!response.ok) return null;
+    const data = await response.json();
+    return isDraftPayload(data) ? data : null;
+  } catch {
+    return null;
+  }
+}
+async function showDraft(issueNumber) {
+  const draft = await fetchDraft(issueNumber);
+  if (!draft) {
+    setStatus("没有找到第 " + issueNumber + " 号精读草稿。已发布的精读保持不变。", "status warning");
+    return;
+  }
+  if (draft.report_date !== activeWeek && [...weekSelect.options].some((option) => option.value === draft.report_date)) {
+    const data = await fetchJson("./data/archive/" + draft.report_date + ".json");
+    if (data) {
+      weekSelect.value = draft.report_date;
+      await showWeek(data, draft.report_date);
+    }
+  }
+  deepReads = draft.deep_reads.filter((item) => item && typeof item === "object").map((item) => ({ ...item, condensed: true }));
+  renderDeep();
+  updateSelection();
+  setStatus("正在查看 issue #" + issueNumber + " 的待确认草稿（" + draft.report_date + "）。这不是已发布精读。去掉地址里的 draft 参数后，页面仍是已发布内容。", "status warning");
+}
 async function loadReview() {
   const index = (await fetchJson("./data/archive-index.json")) || { weeks: [] };
   const weeks = [...(Array.isArray(index.weeks) ? index.weeks : []), ...unavailableWeeks].sort((a, b) => b.report_date.localeCompare(a.report_date));
@@ -312,6 +386,8 @@ async function loadReview() {
   if (!data) { setStatus("暂时无法载入新闻列表，请稍后刷新。", "status warning"); return; }
   if (current) weekSelect.value = current.report_date;
   await showWeek(data, current ? current.report_date : "current");
+  const draftNo = draftIssueNumber();
+  if (draftNo) await showDraft(draftNo);
 }
 weekSelect.addEventListener("change", async () => {
   if (weekSelect.value.startsWith("unavailable:")) {
