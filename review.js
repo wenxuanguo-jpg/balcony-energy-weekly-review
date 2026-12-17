@@ -1,4 +1,8 @@
 const STORAGE_KEY_PREFIX = "balcony-energy-weekly-review-v1:";
+const REPO = "wenxuanguo-jpg/balcony-energy-weekly-review";
+const MAX_DEEP_READ_SELECTION = 15;
+const PREVIEW_KEY = "balcony-energy-weekly-review-preview:";
+const READING_PROMPT = "请对以下新闻逐篇阅读原文全文，核对数据和口径，再分析其对家庭光伏与储能的影响、适用边界及待核实问题。不要只复述候选摘要。";
 const $ = (s) => document.querySelector(s);
 const list = $("#article-list");
 const status = $("#status");
@@ -17,6 +21,10 @@ let condensed = null;    // 凝练数据
 let activeWeek = "current";
 let reportDate = "";
 let filter = "all";
+let currentWeekData = null;
+let generating = false;
+let previewActive = false;
+const restoreButton = $("#restore-published");
 
 const unavailableWeeks = [
   { report_date: "2026-12-01", week_start: "2026-12-01", week_end: "2026-12-07", unavailable: true },
@@ -184,8 +192,9 @@ function updateSelection() {
   const chosen = selectedArticles();
   if (JSON.stringify(chosen.map((i) => i.id)) !== JSON.stringify(confirmedIds)) confirmedIds = [];
   count.textContent = "已选 " + chosen.length + " 条";
-  confirmButton.disabled = chosen.length === 0;
-  confirmButton.textContent = confirmedIds.length ? "已确认 · 可再次复制" : "确认并复制精读请求";
+  confirmButton.disabled = generating || chosen.length === 0;
+  confirmButton.textContent = previewActive ? "可再次生成" : "确认并生成精读";
+  if (restoreButton) restoreButton.hidden = !previewActive;
   downloadButton.disabled = chosen.length === 0;
   clearButton.disabled = chosen.length === 0;
   const visible = articles
@@ -223,28 +232,89 @@ function renderFlow() {
 function exportPayload() {
   return {
     report_date: reportDate,
-    action: "请对以下新闻逐篇阅读原文全文，核对数据和口径，再分析其对家庭光伏与储能的影响、适用边界及待核实问题。不要只复述候选摘要。",
+    action: READING_PROMPT,
     selected_for_deep_reading: selectedArticles().map(({ id, title, source, published, category, region, summary, meaning, url }) => ({ id, title, source, published, category, region, summary, meaning, url })),
   };
 }
+function requestText(payload) {
+  return "<!-- deep-read-request -->\n```json\n" + JSON.stringify(payload, null, 2) + "\n```\n";
+}
+function isPreviewPayload(data) {
+  return Boolean(data && data.status === "preview" && /^\d{4}-\d{2}-\d{2}$/.test(data.report_date || "") && Array.isArray(data.deep_reads) && data.deep_reads.length > 0 && data.deep_reads.length <= 20);
+}
+function storedPreview(date) {
+  try { return JSON.parse(sessionStorage.getItem(PREVIEW_KEY + date) || "null"); } catch { return null; }
+}
+function applyPreview(data) {
+  if (!isPreviewPayload(data)) return false;
+  deepReads = data.deep_reads.filter((item) => item && typeof item === "object").map((item) => ({ ...item, condensed: true }));
+  previewActive = true;
+  try { sessionStorage.setItem(PREVIEW_KEY + data.report_date, JSON.stringify(data)); } catch {}
+  renderDeep();
+  updateSelection();
+  setStatus("精读已显示在本页。这只是当前浏览器里的结果，仓库里已发布的精读没有被替换。要让所有访客看到，还需要另一步把这份结果写入仓库并合并。", "status");
+  return true;
+}
+async function deepReadEndpoint() {
+  const data = await fetchJson("./data/deep-read-endpoint.json");
+  const url = data && typeof data.url === "string" ? data.url.trim() : "";
+  if (!url) return "";
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol === "https:") return parsed.href;
+    if (parsed.protocol === "http:" && (parsed.hostname === "127.0.0.1" || parsed.hostname === "localhost")) return parsed.href;
+  } catch {}
+  return "";
+}
 confirmButton.addEventListener("click", async () => {
   const payload = exportPayload();
-  confirmedIds = payload.selected_for_deep_reading.map((i) => i.id);
-  const request = payload.action + "\n\n周报日期：" + payload.report_date + "\n\n" + payload.selected_for_deep_reading.map((item, i) =>
-    (i + 1) + ". " + item.title + "\n来源：" + item.source + (item.published ? "｜" + String(item.published).slice(0, 16) : "") + "\n候选摘要：" + (item.summary || "") + "\n看点：" + (item.meaning || "") + "\n原文：" + item.url).join("\n\n");
-  let copied = false;
-  try { await navigator.clipboard.writeText(request); copied = true; } catch { copied = false; }
+  if (generating || !payload.report_date || !payload.selected_for_deep_reading.length) return;
+  if (payload.selected_for_deep_reading.length > MAX_DEEP_READ_SELECTION) {
+    setStatus("一次最多提交 " + MAX_DEEP_READ_SELECTION + " 篇。请减少勾选后再确认。已发布精读没有改变。", "status warning");
+    return;
+  }
+  generating = true;
   updateSelection();
-  confirmButton.textContent = "已确认 · 可再次复制";
-  setStatus(copied ? "精读请求已复制。现有精读不会因此改变；只有确认提交后才会替换。" : "浏览器未允许复制，请点「下载」。", copied ? "status" : "status warning");
+  setStatus("正在阅读原文并生成精读。这一步只更新本页，不会替换所有访客看到的已发布精读。", "status");
+  try {
+    const endpoint = await deepReadEndpoint();
+    if (!endpoint) {
+      setStatus("生成服务还没有接上。Gemini 密钥放在 Cloudflare Worker 的 GEMINI_API_KEY，接收端还没有部署，所以这次没有发送。已发布精读没有改变。", "status warning");
+      return;
+    }
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await response.json().catch(() => null);
+    if (!response.ok || !applyPreview(data)) {
+      setStatus((data && data.error) || "生成没有完成。已发布精读没有改变。", "status warning");
+    }
+  } catch {
+    setStatus("没有连上生成服务。已发布精读没有改变。", "status warning");
+  } finally {
+    generating = false;
+    updateSelection();
+  }
+});
+if (restoreButton) restoreButton.addEventListener("click", async () => {
+  previewActive = false;
+  try { sessionStorage.removeItem(PREVIEW_KEY + reportDate); } catch {}
+  if (currentWeekData) await loadDeepReads(currentWeekData);
+  renderDeep();
+  updateSelection();
+  setStatus("已恢复这个浏览器里看到的已发布精读。仓库里的文件没有被这次生成改过。", "status");
 });
 downloadButton.addEventListener("click", () => {
-  if (!confirmedIds.length) { setStatus("请先确认精读请求，再下载。", "status warning"); return; }
-  const blob = new Blob([JSON.stringify(exportPayload(), null, 2)], { type: "application/json" });
+  const payload = exportPayload();
+  if (!payload.selected_for_deep_reading.length) return;
+  const blob = new Blob([requestText(payload)], { type: "text/markdown" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "weekly-deep-reading-" + reportDate + ".json";
+  a.download = "deep-read-request-" + reportDate + ".md";
   a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
 clearButton.addEventListener("click", () => { selectedIds.clear(); saveSelection(); updateSelection(); });
 document.querySelectorAll(".filter").forEach((b) => b.addEventListener("click", () => {
@@ -287,6 +357,8 @@ function setReportDate(data) {
 }
 async function showWeek(data, weekKey) {
   activeWeek = weekKey;
+  currentWeekData = data;
+  previewActive = false;
   setReportDate(data);
   await loadDeepReads(data);
   articles = Array.isArray(data?.items) ? data.items.filter((i) => i && typeof i.id === "string") : [];
@@ -295,8 +367,48 @@ async function showWeek(data, weekKey) {
   confirmedIds = [];
   renderDeep();
   updateSelection();
+  const preview = storedPreview(reportDate);
+  if (isPreviewPayload(preview)) applyPreview(preview);
 }
 
+function draftIssueNumber() {
+  const value = new URLSearchParams(location.search).get("draft");
+  return /^[1-9]\d{0,6}$/.test(value || "") ? value : "";
+}
+function isDraftPayload(data) {
+  return Boolean(data && data.status === "draft" && /^\d{4}-\d{2}-\d{2}$/.test(data.report_date || "") && Array.isArray(data.deep_reads) && data.deep_reads.length <= 20);
+}
+async function fetchDraft(issueNumber) {
+  const local = await fetchJson("./data/drafts/issue-" + issueNumber + ".json");
+  if (isDraftPayload(local)) return local;
+  try {
+    const remote = "https://raw.githubusercontent.com/" + REPO + "/draft-deep-read-" + issueNumber + "/data/drafts/issue-" + issueNumber + ".json";
+    const response = await fetch(remote, { cache: "no-store" });
+    if (!response.ok) return null;
+    const data = await response.json();
+    return isDraftPayload(data) ? data : null;
+  } catch {
+    return null;
+  }
+}
+async function showDraft(issueNumber) {
+  const draft = await fetchDraft(issueNumber);
+  if (!draft) {
+    setStatus("没有找到第 " + issueNumber + " 号精读草稿。已发布的精读保持不变。", "status warning");
+    return;
+  }
+  if (draft.report_date !== activeWeek && [...weekSelect.options].some((option) => option.value === draft.report_date)) {
+    const data = await fetchJson("./data/archive/" + draft.report_date + ".json");
+    if (data) {
+      weekSelect.value = draft.report_date;
+      await showWeek(data, draft.report_date);
+    }
+  }
+  deepReads = draft.deep_reads.filter((item) => item && typeof item === "object").map((item) => ({ ...item, condensed: true }));
+  renderDeep();
+  updateSelection();
+  setStatus("正在查看 issue #" + issueNumber + " 的待确认草稿（" + draft.report_date + "）。这不是已发布精读。去掉地址里的 draft 参数后，页面仍是已发布内容。", "status warning");
+}
 async function loadReview() {
   const index = (await fetchJson("./data/archive-index.json")) || { weeks: [] };
   const weeks = [...(Array.isArray(index.weeks) ? index.weeks : []), ...unavailableWeeks].sort((a, b) => b.report_date.localeCompare(a.report_date));
@@ -312,6 +424,8 @@ async function loadReview() {
   if (!data) { setStatus("暂时无法载入新闻列表，请稍后刷新。", "status warning"); return; }
   if (current) weekSelect.value = current.report_date;
   await showWeek(data, current ? current.report_date : "current");
+  const draftNo = draftIssueNumber();
+  if (draftNo) await showDraft(draftNo);
 }
 weekSelect.addEventListener("change", async () => {
   if (weekSelect.value.startsWith("unavailable:")) {

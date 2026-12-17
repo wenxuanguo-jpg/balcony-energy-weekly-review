@@ -1,0 +1,73 @@
+# 页面上的确认不再打开这个 issue。确认会发给 Cloudflare Worker。
+# 这个工作流只保留给手动补提的「精读请求」issue。
+# Gemini 密钥不要写进这个文件。页面生成用的密钥在 Worker 的 GEMINI_API_KEY。
+# 这个工作流要在 main 上才会响应 issue。合并本功能之后才会开始运行。
+# 仓库 Settings → Actions → General → Workflow permissions 需要是 Read and write，
+# 否则无法推送草稿分支和发布 PR。
+
+name: 精读草稿
+
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: 要重新生成草稿的「精读请求」issue 编号
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: deep-read-${{ github.event.issue.number || github.event.inputs.issue_number || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: "${{ (github.event_name == 'issues' && startsWith(github.event.issue.title, '精读请求') && github.event.issue.user.type != 'Bot' && (github.event.issue.author_association == 'OWNER' || github.event.issue.author_association == 'MEMBER' || github.event.issue.author_association == 'COLLABORATOR')) || (github.event_name == 'workflow_dispatch' && github.event.inputs.issue_number != '') }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+      ISSUE_NUMBER: ${{ github.event.issue.number || github.event.inputs.issue_number }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Fetch articles and write a Gemini draft
+        run: bash scripts/run_deep_read_job.sh generate
+
+  publish:
+    if: "${{ github.event_name == 'issue_comment' && github.event.issue.pull_request == null && startsWith(github.event.issue.title, '精读请求') && startsWith(github.event.comment.body, '/publish') && github.event.comment.user.type != 'Bot' && (github.event.comment.author_association == 'OWNER' || github.event.comment.author_association == 'MEMBER' || github.event.comment.author_association == 'COLLABORATOR') }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ISSUE_NUMBER: ${{ github.event.issue.number }}
+      COMMENT_ID: ${{ github.event.comment.id }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Open a pull request that publishes the confirmed draft
+        run: bash scripts/run_deep_read_job.sh publish

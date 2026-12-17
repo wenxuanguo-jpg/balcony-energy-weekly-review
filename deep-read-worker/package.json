@@ -1,0 +1,9 @@
+{
+  "name": "balcony-energy-deep-read",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "test": "node --test test/deep_read.test.mjs"
+  }
+}

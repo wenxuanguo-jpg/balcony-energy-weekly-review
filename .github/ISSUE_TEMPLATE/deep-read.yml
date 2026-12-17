@@ -1,0 +1,17 @@
+name: 精读请求
+description: 把页面上已勾选的新闻交给 Gemini 生成精读草稿。不会直接替换已发布的精读。
+title: 精读请求
+body:
+  - type: markdown
+    attributes:
+      value: |
+        页面上的「确认并生成精读」会直接把勾选发给 Cloudflare Worker，不再用这个 issue。
+        不要在这里填写 Gemini 密钥。页面生成用的密钥放在 Worker 的 GEMINI_API_KEY。
+        这个模板只留给手动补提。提交后，GitHub Actions 仍可抓取原文并生成草稿；线上精读要等回复 /publish 并合并「发布精读」PR 才会更换。
+  - type: textarea
+    id: selection
+    attributes:
+      label: 精选内容
+      description: 粘贴页面复制的整段内容，包含 JSON。
+    validations:
+      required: true
