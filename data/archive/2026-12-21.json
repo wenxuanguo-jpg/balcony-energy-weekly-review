@@ -2,9 +2,9 @@
   "report_date": "2026-12-21",
   "week_start": "2026-12-14",
   "week_end": "2026-12-20",
-  "updated_at": "2026-12-16T17:11:11.149063+08:00",
+  "updated_at": "2026-12-17T09:23:14.620784+08:00",
   "preview": false,
-  "item_count": 11,
+  "item_count": 15,
   "collection_issue_count": 0,
   "items": [
     {
@@ -138,6 +138,54 @@
       "meaning": "用于跟踪友商产品、渠道、价格和软件生态变化。",
       "url": "https://energienerds.nl/index.php/thuisbatterij-vergelijken/indevolt-solidflex-3600-ac-vs-zendure-4000-ac-plus",
       "collected_on": "2026-12-16"
+    },
+    {
+      "id": "e72feab29ee0dc60c0bf",
+      "title": "卡车充电基础设施：规划者可以从物流师的经验中学到什么",
+      "source": "pv magazine Deutschland",
+      "published": "Wed, 16 Dec 2026 16:14:13 +0000",
+      "category": "产品发布",
+      "region": "德国",
+      "summary": "卡车充电站中的电网连接、电池存储、充电基础设施和光伏发电如何相互作用？来自不来梅和巴伐利亚的两个实际例子展示了规划具有能源管理功能的充电站和具有兆瓦充电功能的公共充电公园时出现的挑战。重要的不仅仅是充电基础设施具体参数、价格和上市时间请以原文为准。",
+      "meaning": "关注容量、功率、价格、上市区域及是否适配阳台或家庭场景。",
+      "url": "https://www.pv-magazine.de/2026/12/16/lkw-ladeinfrastruktur-was-planer-aus-den-erfahrungen-von-logistikern-lernen-koennen/",
+      "collected_on": "2026-12-17"
+    },
+    {
+      "id": "aefc705f93593f4a12c6",
+      "title": "Sunshare推出用于住宅光伏应用的5 kWh电池",
+      "source": "ESS News",
+      "published": "Wed, 16 Dec 2026 09:46:11 +0000",
+      "category": "产品发布",
+      "region": "全球/未标注",
+      "summary": "这家中国制造商推出了两个住宅电池储能系统，初始容量为 5.024 kWh，并联配置可扩展至 90 kWh。该系统配备高达 3.68 kW 的备用电源和基于人工智能的能源管理平台。 Sunshare 推出用于住宅光伏应用的 5 kWh 电池具体参数、价格和上市时间请以原文为准。",
+      "meaning": "关注容量、功率、价格、上市区域及是否适配阳台或家庭场景。",
+      "url": "https://www.ess-news.com/2026/12/16/sunshare-unveils-5-kwh-batteries-for-residential-pv-applications/",
+      "collected_on": "2026-12-17"
+    },
+    {
+      "id": "880d33a295c5ec711267",
+      "title": "与插入式太阳能交叉交配：但并不像有些人想象的那么危险！",
+      "source": "Balkon.Solar",
+      "published": "Wed, 16 Dec 2026 10:25:15 +0000",
+      "category": "政策法规",
+      "region": "德国",
+      "summary": "自 2025 年 12 月起，DIN VDE V 0126-95 标准规定，太阳能组件和逆变器之间只能使用“同一制造商的相同类型的插头连接器”（另请参阅我们的文章；第 6.2.2 节）。我们已经多次批评过这一点。这项禁令的合理性在于所谓的交具体参数、价格和上市时间请以原文为准。",
+      "meaning": "可能改变安装、并网、租赁住房和产品认证要求。",
+      "url": "https://balkon.solar/news/2026/12/16/cross-mating-bei-steckersolar-doch-nicht-so-gefaehrlich-wie-manche-glauben-machen-wollen/",
+      "collected_on": "2026-12-17"
+    },
+    {
+      "id": "9cbb5c1fa4a78091ff7d",
+      "title": "Indevolt SolidFlex 3600 AC 与 Anker SOLIX Solarbank Max AC – 实际比较",
+      "source": "EnergieNerds",
+      "published": "Tue, 15 Dec 2026 17:42:28 +0000",
+      "category": "竞品动态",
+      "region": "荷兰",
+      "summary": "Indevolt SolidFlex 3600 AC 或 Anker SOLIX Solarbank Max AC：哪种家用电池最适合您的情况？在 Energienerds，我们对这两种系统都有自己的实用测量方法。因此，我们的目光超出了制造具体参数、价格和上市时间请以原文为准。",
+      "meaning": "用于跟踪友商产品、渠道、价格和软件生态变化。",
+      "url": "https://energienerds.nl/index.php/thuisbatterij-vergelijken/indevolt-solidflex-3600-ac-vs-anker-max-ac",
+      "collected_on": "2026-12-17"
     }
   ]
 }
