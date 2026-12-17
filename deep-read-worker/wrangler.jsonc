@@ -1,0 +1,15 @@
+{
+  "name": "balcony-energy-deep-read",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "vars": {
+    "GEMINI_MODEL": "gemini-2.5-flash"
+  }
+}

@@ -107,6 +107,11 @@ class DeepReadTests(unittest.TestCase):
         parsed = deep_read.parse_request(request_body([article(1)]))
         fetches = [{"ok": True, "text": "原文说容量是 5 kWh。", "error": "", "status": 200}]
         prompt = deep_read.build_prompt(parsed, fetches)
+        self.assertEqual(
+            deep_read.READING_PROMPT,
+            "请对以下新闻逐篇阅读原文全文，核对数据和口径，再分析其对家庭光伏与储能的影响、适用边界及待核实问题。不要只复述候选摘要。",
+        )
+        self.assertIn(deep_read.READING_PROMPT, deep_read.SYSTEM_PROMPT)
         self.assertIn("不要编造", deep_read.SYSTEM_PROMPT)
         self.assertIn("https://example.com/story-1", prompt)
         self.assertIn("原文说容量是 5 kWh。", prompt)
@@ -248,7 +253,11 @@ class DeepReadTests(unittest.TestCase):
         self.assertNotIn("generativelanguage.googleapis.com", page)
         self.assertNotIn('type="password"', page)
         self.assertNotIn("<input", (ROOT / "index.html").read_text(encoding="utf-8"))
-        self.assertIn("issues/new?template=deep-read.yml", page)
+        self.assertNotIn("issues/new?template=deep-read.yml", page)
+        self.assertNotIn("navigator.clipboard", page)
+        self.assertNotIn("window.open", page)
+        self.assertIn("请对以下新闻逐篇阅读原文全文", page)
+        self.assertIn("deep-read-endpoint.json", page)
         self.assertIn(".deep-card {", (ROOT / "styles.css").read_text(encoding="utf-8"))
         for name in ("conclusion", "balcony", "facts", "note", "balcony_relevance"):
             self.assertIn(name, (ROOT / "review.js").read_text(encoding="utf-8"))

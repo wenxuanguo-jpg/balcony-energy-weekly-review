@@ -5,9 +5,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        把周报页面「确认并提交精读」复制出来的整段内容粘贴到下面。
-        不要在这里填写 Gemini 密钥。密钥只放在仓库 Settings → Secrets and variables → Actions → Secrets，名称是 GEMINI_API_KEY。
-        提交后，GitHub Actions 会抓取原文并生成草稿。线上精读要等你在这条 issue 回复 /publish，并合并随后打开的「发布精读」PR，才会更换。
+        页面上的「确认并生成精读」会直接把勾选发给 Cloudflare Worker，不再用这个 issue。
+        不要在这里填写 Gemini 密钥。页面生成用的密钥放在 Worker 的 GEMINI_API_KEY。
+        这个模板只留给手动补提。提交后，GitHub Actions 仍可抓取原文并生成草稿；线上精读要等回复 /publish 并合并「发布精读」PR 才会更换。
   - type: textarea
     id: selection
     attributes:

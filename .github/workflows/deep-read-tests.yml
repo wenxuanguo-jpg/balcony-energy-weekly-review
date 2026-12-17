@@ -18,4 +18,6 @@ jobs:
         with:
           python-version: "3.11"
       - name: Run deep-read unit tests
-        run: python scripts/test_deep_read.py
+        run: |
+          python scripts/test_deep_read.py
+          node --test deep-read-worker/test/deep_read.test.mjs

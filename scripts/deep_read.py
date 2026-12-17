@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Generate a deep-read draft with Gemini and publish it only on request.
 
-The public page never sees the API key. A maintainer pastes the selection
-into a GitHub issue. This script reads that issue body, fetches the public
-article text, asks Gemini, and writes a draft. Publishing copies the draft
-into data/condensed-<date>.json, which is the file the existing page reads.
+The public page never sees the API key. The page posts the selection to the
+Cloudflare Worker. This module remains the GitHub Actions path: it can still
+read an issue body, but it does not replace published cards on its own.
 """
 
 from __future__ import annotations
@@ -51,16 +50,19 @@ DEFAULT_MODEL = "gemini-2.5-flash"
 GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 BLOCKED_HOSTS = {"localhost", "metadata.google.internal", "metadata.google"}
 
-SYSTEM_PROMPT = """你在写「阳台与家庭储能」周报的精读卡片。只根据给出的原文摘录和候选摘要写，用中文，用自己的话压缩。
-不要大段摘抄原文。不要编造摘录里没有的数字、日期、功率、容量、价格、比例或上市时间。
-金额保留原文货币，不要换算。
+READING_PROMPT = "请对以下新闻逐篇阅读原文全文，核对数据和口径，再分析其对家庭光伏与储能的影响、适用边界及待核实问题。不要只复述候选摘要。"
+SYSTEM_PROMPT = """你在填写已经上线的「本周精读」卡片。不要改版式和字段，只填文字。
+""" + READING_PROMPT + """
+只根据给出的原文摘录和候选摘要写，用中文，用自己的话压缩。不要大段摘抄原文。
+不要编造摘录里没有的数字、日期、功率、容量、价格、比例或上市时间。金额保留原文货币，不要换算。
 balcony_relevance 只能是「高」「中」「低」：
 高＝直接讲阳台光伏、插电式光储或阳台储能；
 中＝家庭储能、户用光伏、动态电价、并网或安装规则，和阳台场景间接相关；
 低＝几乎不涉及阳台或家庭储能。
-conclusion 一句。balcony_link 一句，说明和阳台储能的关系；关系弱就直接说弱在哪里。
-facts 最多 3 条，每条一句，只写摘录里有的事实。
-note 写口径、未证实或边界；没有就用空字符串。原文没抓到时，note 必须写明「原文未能抓取，以下仅依据候选摘要」。
+conclusion 一句，写对家庭光伏与储能的影响。
+balcony_link 一句，写和阳台储能的关系；关系弱就直接说弱在哪里。
+facts 最多 3 条，每条一句，只写摘录里核对过的事实。
+note 写适用边界和待核实问题；没有就用空字符串。原文没抓到时，note 必须以「原文未能抓取，以下仅依据候选摘要。」开头。
 按输入顺序返回，url 原样带回，不要调换篇目。"""
 
 

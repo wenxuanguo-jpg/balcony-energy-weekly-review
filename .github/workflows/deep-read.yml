@@ -1,5 +1,6 @@
-# 精读草稿。Gemini 密钥只放在仓库 Actions secret：GEMINI_API_KEY。
-# 不要把密钥写进这个文件、页面或 issue。
+# 页面上的确认不再打开这个 issue。确认会发给 Cloudflare Worker。
+# 这个工作流只保留给手动补提的「精读请求」issue。
+# Gemini 密钥不要写进这个文件。页面生成用的密钥在 Worker 的 GEMINI_API_KEY。
 # 这个工作流要在 main 上才会响应 issue。合并本功能之后才会开始运行。
 # 仓库 Settings → Actions → General → Workflow permissions 需要是 Read and write，
 # 否则无法推送草稿分支和发布 PR。
