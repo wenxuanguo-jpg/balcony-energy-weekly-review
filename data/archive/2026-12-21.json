@@ -2,9 +2,9 @@
   "report_date": "2026-12-21",
   "week_start": "2026-12-14",
   "week_end": "2026-12-20",
-  "updated_at": "2026-12-17T09:23:14.620784+08:00",
+  "updated_at": "2026-12-18T07:30:42.231466+08:00",
   "preview": false,
-  "item_count": 15,
+  "item_count": 19,
   "collection_issue_count": 0,
   "items": [
     {
@@ -186,6 +186,54 @@
       "meaning": "用于跟踪友商产品、渠道、价格和软件生态变化。",
       "url": "https://energienerds.nl/index.php/thuisbatterij-vergelijken/indevolt-solidflex-3600-ac-vs-anker-max-ac",
       "collected_on": "2026-12-17"
+    },
+    {
+      "id": "a18be647f31f606934a2",
+      "title": "Varta电池存储业务的重组",
+      "source": "pv magazine Deutschland",
+      "published": "Thu, 17 Dec 2026 13:25:00 +0000",
+      "category": "产品发布",
+      "region": "德国",
+      "summary": "这些系统和服务将与两个新的战略投资者一起进一步开发。为此，该财团正在接管位于诺德林根的工厂。重点是光伏家庭储能和商业及工业储能解决方案业务领域的拓展。具体参数、价格和上市时间请以原文为准。",
+      "meaning": "关注容量、功率、价格、上市区域及是否适配阳台或家庭场景。",
+      "url": "https://www.pv-magazine.de/2026/12/17/neuausrichtung-fuer-batteriespeichergeschaeft-von-varta/",
+      "collected_on": "2026-12-18"
+    },
+    {
+      "id": "5bfe3efe01ea4d728ee0",
+      "title": "家用电池的快速增长使安全安装成为 2027 年政府的首要任务",
+      "source": "Solar Magazine",
+      "published": "Thu, 17 Dec 2026 06:51:59 GMT",
+      "category": "上网卖电",
+      "region": "荷兰",
+      "summary": "政府预计，联网计划结束后，家用电池的数量将继续增长，因此正在与连锁店就安装、维护和使用过程中的消防安全进行磋商。具体参数、价格和上市时间请以原文为准。",
+      "meaning": "关注家庭设备参与聚合交易和直接售电的可行性。",
+      "url": "https://solarmagazine.nl/nieuws-zonne-energie/i45630/snelle-groei-van-thuisbatterijen-maakt-veilige-installatie-tot-kabinetsprioriteit-voor-2027",
+      "collected_on": "2026-12-18"
+    },
+    {
+      "id": "6869a0eac8eef3e33a9e",
+      "title": "Indevolt SolidFlex 3600 AC 与 Zendure 3000 Mix AC+ – 实际比较",
+      "source": "EnergieNerds",
+      "published": "Thu, 17 Dec 2026 09:29:18 +0000",
+      "category": "竞品动态",
+      "region": "荷兰",
+      "summary": "根据我们单独的实际测试，两种家用电池相当匹配。尽管如此，Zendure SolarFlow 3000 Mix AC+ 是我们的轻微偏好，其评级为 4.5/5，而 Indevolt SolidFlex 3600 AC 的评级为 4.3/5。两具体参数、价格和上市时间请以原文为准。",
+      "meaning": "用于跟踪友商产品、渠道、价格和软件生态变化。",
+      "url": "https://energienerds.nl/index.php/thuisbatterij-vergelijken/indevolt-solidflex-3600-ac-vs-zendure-3000-mix-ac-plus",
+      "collected_on": "2026-12-18"
+    },
+    {
+      "id": "ee1c16f510b338ca7ad3",
+      "title": "爱尔兰太阳能捕获率到 2026 年将跌至 81% 的历史新低",
+      "source": "pv magazine Global（区域补充）",
+      "published": "Thu, 17 Dec 2026 12:01:19 +0000",
+      "category": "竞品动态",
+      "region": "全球/未标注",
+      "summary": "...在爱尔兰新兴的动态定价市场的背景下，捕获率数据也很重要，该市场自 2026 年 6 月 1 日起就已经存在。Kilowatt.ie 监控实时动态电价...爱尔兰后太阳能捕获率在 2026 年暴跌至 81% 的历史低点，首先出现在光伏杂具体参数、价格和上市时间请以原文为准。",
+      "meaning": "用于跟踪友商产品、渠道、价格和软件生态变化。",
+      "url": "https://www.pv-magazine.com/2026/12/17/irish-solar-capture-rates-plummet-to-record-low-of-81-in-2026/",
+      "collected_on": "2026-12-18"
     }
   ]
 }
