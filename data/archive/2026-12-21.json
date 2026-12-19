@@ -2,9 +2,9 @@
   "report_date": "2026-12-21",
   "week_start": "2026-12-14",
   "week_end": "2026-12-20",
-  "updated_at": "2026-12-18T07:30:42.231466+08:00",
+  "updated_at": "2026-12-19T07:31:42.366384+08:00",
   "preview": false,
-  "item_count": 19,
+  "item_count": 22,
   "collection_issue_count": 0,
   "items": [
     {
@@ -234,6 +234,42 @@
       "meaning": "用于跟踪友商产品、渠道、价格和软件生态变化。",
       "url": "https://www.pv-magazine.com/2026/12/17/irish-solar-capture-rates-plummet-to-record-low-of-81-in-2026/",
       "collected_on": "2026-12-18"
+    },
+    {
+      "id": "b97a8252b82e58da1c68",
+      "title": "电池为批发商提供了新的营业额，但更高的营业额和更好的利润率并不是不言而喻的",
+      "source": "Solar Magazine",
+      "published": "Fri, 18 Dec 2026 07:12:29 GMT",
+      "category": "家庭能源管理",
+      "region": "荷兰",
+      "summary": "荷兰和佛兰德斯的太阳能电池板和储能市场的变化速度快于批发商的收入模式。虽然太阳能电池板的销量明显低于全盛时期，但对家用电池和能源管理系统的需求却在增长。具体参数、价格和上市时间请以原文为准。",
+      "meaning": "体现储能与光伏、热泵、充电桩及第三方接口的联动能力。",
+      "url": "https://solarmagazine.nl/nieuws-zonne-energie/i45636/batterijen-bieden-groothandels-nieuwe-omzet-maar-hogere-omzet-en-betere-winstmarges-zijn-niet-vanzelfsprekend",
+      "collected_on": "2026-12-19"
+    },
+    {
+      "id": "a45f5890d0062e219835",
+      "title": "Vonovia/运营商私人税：租户电力还是 GGV？ 2026 年 12 月 18 日 - 这样的系统不仅仅是一个技术挑战。正如律师 Annemarie Reindl 所解释的那样，税务局对模型进行了",
+      "source": "photovoltaik",
+      "published": "2026-12-18T11:00:00Z",
+      "category": "上网卖电",
+      "region": "德国",
+      "summary": "中文摘要生成失败，待人工确认。",
+      "meaning": "关注家庭设备参与聚合交易和直接售电的可行性。",
+      "url": "https://www.photovoltaik.eu/recht/steuern-fuer-betreiber-mieterstrom-oder-ggv",
+      "collected_on": "2026-12-19"
+    },
+    {
+      "id": "4b14f0747372c7d6c783",
+      "title": "TechPunt 指定荷兰 Zendure 插入式电池官方经销商",
+      "source": "Solar Magazine",
+      "published": "Fri, 18 Dec 2026 07:12:59 GMT",
+      "category": "竞品动态",
+      "region": "荷兰",
+      "summary": "电池制造商 Zendure 已指定来自 Barneveld 的电子商务公司 TechPunt 为其荷兰官方经销商。该名称特别适用于向消费者销售家用电池。具体参数、价格和上市时间请以原文为准。",
+      "meaning": "用于跟踪友商产品、渠道、价格和软件生态变化。",
+      "url": "https://solarmagazine.nl/nieuws-zonne-energie/i45637/techpunt-benoemd-tot-officiele-distributeur-voor-stekkerbatterijen-zendure-in-nederland",
+      "collected_on": "2026-12-19"
     }
   ]
 }
