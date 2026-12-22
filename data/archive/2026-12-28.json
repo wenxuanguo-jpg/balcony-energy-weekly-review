@@ -2,9 +2,9 @@
   "report_date": "2026-12-28",
   "week_start": "2026-12-21",
   "week_end": "2026-12-27",
-  "updated_at": "2026-12-21T07:20:16.913676+08:00",
+  "updated_at": "2026-12-22T10:02:46.502560+08:00",
   "preview": false,
-  "item_count": 1,
+  "item_count": 5,
   "collection_issue_count": 0,
   "items": [
     {
@@ -18,6 +18,54 @@
       "meaning": "体现储能与光伏、热泵、充电桩及第三方接口的联动能力。",
       "url": "https://balkon.solar/news/2026/12/20/test-fritzsmart-energy-250/",
       "collected_on": "2026-12-21"
+    },
+    {
+      "id": "1f731bae3189f816a9be",
+      "title": "小型光伏发电系统直接销售：市场被推迟，但并未取消",
+      "source": "pv magazine Deutschland",
+      "published": "Mon, 21 Dec 2026 13:26:57 +0000",
+      "category": "市场数据",
+      "region": "德国",
+      "summary": "根据《2027 年可再生能源法案》，小型屋顶光伏系统将继续享受固定上网电价，直至 2030 年。因此，家庭用户仍然缺乏有关上网时间的价格信号。Rabot Energy 首席执行官 Jan Rabe 解释了为什么储能、控制和直接销售如今已经密具体参数、价格和上市时间请以原文为准。",
+      "meaning": "可用于判断家庭储能渗透率、配置比例和渠道需求变化。",
+      "url": "https://www.pv-magazine.de/2026/12/21/kleine-photovoltaik-anlagen-in-der-direktvermarktung-der-markt-ist-vertagt-aber-nicht-abgesagt/",
+      "collected_on": "2026-12-22"
+    },
+    {
+      "id": "a2982ded263ecbbc1788",
+      "title": "电池、改造升级和网络安全正在重塑逆变器市场的格局",
+      "source": "Solar Magazine",
+      "published": "Mon, 21 Dec 2026 07:17:29 GMT",
+      "category": "政策法规",
+      "region": "荷兰",
+      "summary": "多年来，逆变器一直是太阳能产业链中可靠且不为人知的环节。这种情况发生了根本性的变化：逆变器正成为一个数字系统组件，它控制电池、支持电网并随着动态电价的变化而变化。具体参数、价格和上市时间请以原文为准。",
+      "meaning": "可能改变安装、并网、租赁住房和产品认证要求。",
+      "url": "https://solarmagazine.nl/nieuws-zonne-energie/i45647/batterijen-repowering-en-cyberveiligheid-bepalen-de-nieuwe-verhoudingen-in-de-omvormermarkt",
+      "collected_on": "2026-12-22"
+    },
+    {
+      "id": "409856d156bb29981e4f",
+      "title": "纽约州州长否决插电式太阳能法案",
+      "source": "pv magazine Global（区域补充）",
+      "published": "Mon, 21 Dec 2026 16:22:02 +0000",
+      "category": "政策法规",
+      "region": "全球/未标注",
+      "summary": "纽约州州长凯西·霍楚（Kathy Hochul）以消防和电气安全问题为由，否决了一项立法。该立法原本将使功率最高可达1200瓦的经认证插电式太阳能设备免于遵守纽约州的标准电力公司并网要求。这篇题为《纽约州州长否决插电式太阳能立法》的文章最早具体参数、价格和上市时间请以原文为准。",
+      "meaning": "可能改变安装、并网、租赁住房和产品认证要求。",
+      "url": "https://www.pv-magazine.com/2026/12/21/new-york-governor-vetoes-plug-in-solar-legislation/",
+      "collected_on": "2026-12-22"
+    },
+    {
+      "id": "9490c19875648f93a30a",
+      "title": "家庭电池.nl推出新款插电式电池Indevolt SolidFlex 3600 AC",
+      "source": "Solar Magazine",
+      "published": "Mon, 21 Dec 2026 07:19:15 GMT",
+      "category": "竞品动态",
+      "region": "荷兰",
+      "summary": "Thuisbatterij.nl 将 Indevolt SolidFlex 3600 AC 加入其插电式家用电池产品系列。该系统的初始储存容量为 4 千瓦时，每增加一个电池组即可扩展至 24 千瓦时。具体参数、价格和上市时间请以原文为准。",
+      "meaning": "用于跟踪友商产品、渠道、价格和软件生态变化。",
+      "url": "https://solarmagazine.nl/nieuws-zonne-energie/i45651/thuisbatterij-nl-lanceert-nieuwe-stekkerbatterij-indevolt-solidflex-3600-ac",
+      "collected_on": "2026-12-22"
     }
   ]
 }
