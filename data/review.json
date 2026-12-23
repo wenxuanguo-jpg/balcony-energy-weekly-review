@@ -2,9 +2,9 @@
   "report_date": "2026-12-28",
   "week_start": "2026-12-21",
   "week_end": "2026-12-27",
-  "updated_at": "2026-12-22T10:02:46.502560+08:00",
+  "updated_at": "2026-12-23T08:19:49.612344+08:00",
   "preview": false,
-  "item_count": 5,
+  "item_count": 6,
   "collection_issue_count": 0,
   "items": [
     {
@@ -66,6 +66,18 @@
       "meaning": "用于跟踪友商产品、渠道、价格和软件生态变化。",
       "url": "https://solarmagazine.nl/nieuws-zonne-energie/i45651/thuisbatterij-nl-lanceert-nieuwe-stekkerbatterij-indevolt-solidflex-3600-ac",
       "collected_on": "2026-12-22"
+    },
+    {
+      "id": "42294ddc362e405905f7",
+      "title": "Ofgem遭遇网络攻击，导致英国家庭的太阳能发电补贴款项存在不确定性",
+      "source": "pv magazine Global（区域补充）",
+      "published": "Tue, 22 Dec 2026 09:22:38 +0000",
+      "category": "上网卖电",
+      "region": "英国",
+      "summary": "在英国能源部门遭受的最新攻击中，能源监管机构Ofgem将上网电价登记册下线。此前，安迪·伯纳姆（Andy Burnham）首相曾声称，俄罗斯联邦安全局于2026年6月对英国能源基础设施发动了网络攻击。题为《Ofgem遭受网络攻击，给英国家庭具体参数、价格和上市时间请以原文为准。",
+      "meaning": "关注家庭设备参与聚合交易和直接售电的可行性。",
+      "url": "https://www.pv-magazine.com/2026/12/22/ofgem-cyberattack-creates-solar-payment-uncertainty-for-uk-households/",
+      "collected_on": "2026-12-23"
     }
   ]
 }
