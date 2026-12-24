@@ -2,9 +2,9 @@
   "report_date": "2026-12-28",
   "week_start": "2026-12-21",
   "week_end": "2026-12-27",
-  "updated_at": "2026-12-23T08:19:49.612344+08:00",
+  "updated_at": "2026-12-24T08:09:36.562206+08:00",
   "preview": false,
-  "item_count": 6,
+  "item_count": 14,
   "collection_issue_count": 0,
   "items": [
     {
@@ -78,6 +78,102 @@
       "meaning": "关注家庭设备参与聚合交易和直接售电的可行性。",
       "url": "https://www.pv-magazine.com/2026/12/22/ofgem-cyberattack-creates-solar-payment-uncertainty-for-uk-households/",
       "collected_on": "2026-12-23"
+    },
+    {
+      "id": "f0c8f22a16ace6344124",
+      "title": "2026 年回顾：欧盟三方会谈就客户设施、更快审批和并网程序达成一致",
+      "source": "pv magazine Deutschland",
+      "published": "Wed, 23 Dec 2026 15:21:00 +0000",
+      "category": "产品发布",
+      "region": "德国",
+      "summary": "欧洲议会、欧盟理事会和欧盟委员会正在制定相关要求，以期为可再生能源设施、电池储能系统和电动汽车充电基础设施提供更快、更简单的审批和并网程序。此外，它们还指明了一条为客户设施提供长期法律确定性的途径——这对租户用电光伏系统尤为重要。具体参数、价格和上市时间请以原文为准。",
+      "meaning": "关注容量、功率、价格、上市区域及是否适配阳台或家庭场景。",
+      "url": "https://www.pv-magazine.de/2026/12/23/jahresrueckblick-2026-einigung-im-eu-trilog-zu-kundenanlage-schnelleren-genehmigungen-und-netzanschlussverfahren/",
+      "collected_on": "2026-12-24"
+    },
+    {
+      "id": "646ef9d4ed98c9d19346",
+      "title": "DAHAI 光伏 计划在德国销售高压家用储能系统 DH-SHL005RA1",
+      "source": "pv magazine Deutschland",
+      "published": "Wed, 23 Dec 2026 11:43:02 +0000",
+      "category": "产品发布",
+      "region": "德国",
+      "summary": "DAHAI SOLAR 的高压家用储能系统 DH-SHL005RA1 由一至五个叠放的电池模块组成，总能量为 5.32 至 26.62 kWh。该产品自 2026 年 3 月起已纳入产品系列，并在大嗨太阳能 (DAHAI SOLAR) 位于具体参数、价格和上市时间请以原文为准。",
+      "meaning": "关注容量、功率、价格、上市区域及是否适配阳台或家庭场景。",
+      "url": "https://www.pv-magazine.de/unternehmensmeldungen/dahai-solar-plant-vertrieb-in-deutschland/",
+      "collected_on": "2026-12-24"
+    },
+    {
+      "id": "85bcd1185072f160fcbb",
+      "title": "博世推出热泵集成开发人员门户网站",
+      "source": "pv magazine Global（区域补充）",
+      "published": "Wed, 23 Dec 2026 08:59:37 +0000",
+      "category": "产品发布",
+      "region": "全球/未标注",
+      "summary": "博世家用舒适系统集团推出了一个开发者门户网站，为供暖系统提供基于云的接口和本地接口。该平台支持光伏自发自用优化、家庭能源管理和建筑自动化。这篇文章“博世推出用于热泵集成的开发者门户”最初发表于《光伏杂志》全球版。具体参数、价格和上市时间请以原文为准。",
+      "meaning": "关注容量、功率、价格、上市区域及是否适配阳台或家庭场景。",
+      "url": "https://www.pv-magazine.com/2026/12/23/bosch-launches-developer-portal-for-heat-pump-integration/",
+      "collected_on": "2026-12-24"
+    },
+    {
+      "id": "7d342fcd54c4a28c3afc",
+      "title": "AgNes 规定已发布——大型储能装置的既有权利保护仅至 12 月 31 日为止",
+      "source": "pv magazine Deutschland",
+      "published": "Wed, 23 Dec 2026 16:37:00 +0000",
+      "category": "上网卖电",
+      "region": "德国",
+      "summary": "现已发布的《电力一般性电网费用体系改革》（AgNes）最终方案与此前征求意见的草案相比，仅有少数变动。建筑物共同供电与租户用电享有同等地位，最终投资决策的截止日期仍为 12 月 31 日。我们将概述新的具体参数、价格和上市时间请以原文为准。",
+      "meaning": "关注家庭设备参与聚合交易和直接售电的可行性。",
+      "url": "https://www.pv-magazine.de/2026/12/23/agnes-festlegung-veroeffentlicht-bestandsschutz-fuer-grossspeicher-nur-noch-bis-31-12/",
+      "collected_on": "2026-12-24"
+    },
+    {
+      "id": "4ce70a40bbde16156152",
+      "title": "艾伯特·海恩 (Albert Heijn) 开始销售 Sigenergy 的 SigenMate 2700 Ultra 插电式家用电池",
+      "source": "Solar Magazine",
+      "published": "Wed, 23 Dec 2026 07:17:10 GMT",
+      "category": "上网卖电",
+      "region": "荷兰",
+      "summary": "Albert Heijn 将于 12 月 25 日通过其优惠商店开始销售 Sigenergy 的插电式家用电池 SigenMate 2700 Ultra。这正好是在净计量电价政策取消前一周。具体参数、价格和上市时间请以原文为准。",
+      "meaning": "关注家庭设备参与聚合交易和直接售电的可行性。",
+      "url": "https://solarmagazine.nl/nieuws-zonne-energie/i45713/albert-heijn-start-verkoop-plug-in-thuisbatterij-sigenmate-2700-ultra-van-sigenergy",
+      "collected_on": "2026-12-24"
+    },
+    {
+      "id": "52a994c9df3c659c94d7",
+      "title": "实地测试表明，电池仓可将电池起火延迟8分钟并抑制热辐射",
+      "source": "Solar Magazine",
+      "published": "Wed, 23 Dec 2026 07:16:19 GMT",
+      "category": "竞品动态",
+      "region": "荷兰",
+      "summary": "Conduct Technical Solutions 报告称，实际测试表明，其电池仓具有 8 分钟的阻燃效果。使用电池箱，可以将合适的家用电池放置在房屋外部。具体参数、价格和上市时间请以原文为准。",
+      "meaning": "用于跟踪友商产品、渠道、价格和软件生态变化。",
+      "url": "https://solarmagazine.nl/nieuws-zonne-energie/i45665/praktijktest-toont-dat-batteryshelter-batterijbrand-met-8-minuten-vertraagt-en-warmtestraling-dempt",
+      "collected_on": "2026-12-24"
+    },
+    {
+      "id": "6e3e487498c1089f7a51",
+      "title": "SolarScout通过个性化明信片营销活动进军佛兰德斯家用电池和太阳能电池板市场",
+      "source": "Solar Magazine",
+      "published": "Wed, 23 Dec 2026 07:15:59 GMT",
+      "category": "竞品动态",
+      "region": "荷兰",
+      "summary": "继推出商业屋顶平台之后，SolarScout.be 也进军了私人市场。佛兰德斯地区的安装商可以寄送明信片，上面印有居民屋顶和屋顶上太阳能电池板的图片。具体参数、价格和上市时间请以原文为准。",
+      "meaning": "用于跟踪友商产品、渠道、价格和软件生态变化。",
+      "url": "https://solarmagazine.nl/nieuws-zonne-energie/i45664/solarscout-stapt-met-gepersonaliseerde-postkaartcampagnes-in-de-vlaamse-markt-voor-thuisbatterijen-en-zonnepanelen",
+      "collected_on": "2026-12-24"
+    },
+    {
+      "id": "eea131f11ca98e27498f",
+      "title": "Sunenergy XT Sunenergy XT：阳台发电系统一体式储能设备2026 年 12 月 23 日 - 制造商 Sunenergy XT 在其 500 系列储能设备中新增了 500 Lit",
+      "source": "photovoltaik",
+      "published": "2026-12-23T09:00:00Z",
+      "category": "竞品动态",
+      "region": "德国",
+      "summary": "中文摘要生成失败，待人工确认。",
+      "meaning": "用于跟踪友商产品、渠道、价格和软件生态变化。",
+      "url": "https://www.photovoltaik.eu/solarspeicher/sunenergy-xt-all-one-speicher-fuer-balkonkraftwerke",
+      "collected_on": "2026-12-24"
     }
   ]
 }
