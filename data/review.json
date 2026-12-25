@@ -2,9 +2,9 @@
   "report_date": "2026-12-28",
   "week_start": "2026-12-21",
   "week_end": "2026-12-27",
-  "updated_at": "2026-12-24T08:09:36.562206+08:00",
+  "updated_at": "2026-12-25T08:02:25.948151+08:00",
   "preview": false,
-  "item_count": 14,
+  "item_count": 15,
   "collection_issue_count": 0,
   "items": [
     {
@@ -174,6 +174,18 @@
       "meaning": "用于跟踪友商产品、渠道、价格和软件生态变化。",
       "url": "https://www.photovoltaik.eu/solarspeicher/sunenergy-xt-all-one-speicher-fuer-balkonkraftwerke",
       "collected_on": "2026-12-24"
+    },
+    {
+      "id": "2fcc2970e3a964c3c95e",
+      "title": "2026 年回顾：德国联邦最高法院 (BGH)：住房合作社不得强迫租户拆除阳台光伏系统",
+      "source": "pv magazine Deutschland",
+      "published": "Thu, 24 Dec 2026 15:29:00 +0000",
+      "category": "竞品动态",
+      "region": "德国",
+      "summary": "法官们援引允许安装插电式太阳能设备的义务，裁定即使并非所有条件均得到满足，住房合作社现在也无权要求拆除该设备。因此，联邦最高法院驳回了该住房合作社的上诉。本文首次发布于具体参数、价格和上市时间请以原文为准。",
+      "meaning": "用于跟踪友商产品、渠道、价格和软件生态变化。",
+      "url": "https://www.pv-magazine.de/2026/12/24/jahresrueckblick-2026-bgh-wohnungsgenossenschaft-darf-mieter-nicht-zur-demontage-einer-photovoltaik-balkonanlage-zwingen/",
+      "collected_on": "2026-12-25"
     }
   ]
 }
