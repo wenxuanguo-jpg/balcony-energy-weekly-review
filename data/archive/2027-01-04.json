@@ -1,0 +1,35 @@
+{
+  "report_date": "2027-01-04",
+  "week_start": "2026-12-28",
+  "week_end": "2027-01-03",
+  "updated_at": "2026-12-28T07:40:21.726580+08:00",
+  "preview": false,
+  "item_count": 2,
+  "collection_issue_count": 0,
+  "items": [
+    {
+      "id": "8ddb323a1a8df2bf2559",
+      "title": "2026 年 插入式光伏 状况",
+      "source": "Balkon.Solar",
+      "published": "Sun, 27 Dec 2026 21:45:10 +0000",
+      "category": "市场数据",
+      "region": "德国",
+      "summary": "根据市场主数据登记册，目前有 1,572,577 个插入式太阳能设备注册为“运行中”（截至 2026 年 12 月 26 日）。但这是绝对下限：根据我们的调查、研究和经验，我们知道很多人没有注册他们的插入式太阳能设备，因此我们估计在德国，这具体参数、价格和上市时间请以原文为准。",
+      "meaning": "可用于判断家庭储能渗透率、配置比例和渠道需求变化。",
+      "url": "https://balkon.solar/news/2026/12/27/state-of-steckersolar-2026/",
+      "collected_on": "2026-12-28"
+    },
+    {
+      "id": "0a9e449ce604e00600f5",
+      "title": "2027 年能源税和电网管理成本：这将在您的能源账单上发生变化",
+      "source": "EnergieNerds",
+      "published": "Sun, 27 Dec 2026 09:46:24 +0000",
+      "category": "上网卖电",
+      "region": "荷兰",
+      "summary": "能源·税收·电网管理——2027年能源税税率已公布。从 2027 年 1 月 1 日起，荷兰家庭将再次减少电力税，但增加天然气税。与此同时，网络运营商的传输速率急剧上升，联网方案即将结束。消息 能源税具体参数、价格和上市时间请以原文为准。",
+      "meaning": "关注家庭设备参与聚合交易和直接售电的可行性。",
+      "url": "https://energienerds.nl/index.php/2026/12/27/energiebelasting-netbeheerkosten-2027",
+      "collected_on": "2026-12-28"
+    }
+  ]
+}
