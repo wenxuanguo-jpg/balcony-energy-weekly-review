@@ -2,9 +2,9 @@
   "report_date": "2027-01-04",
   "week_start": "2026-12-28",
   "week_end": "2027-01-03",
-  "updated_at": "2026-12-28T07:40:21.726580+08:00",
+  "updated_at": "2026-12-29T10:53:14.900902+08:00",
   "preview": false,
-  "item_count": 2,
+  "item_count": 6,
   "collection_issue_count": 0,
   "items": [
     {
@@ -30,6 +30,54 @@
       "meaning": "关注家庭设备参与聚合交易和直接售电的可行性。",
       "url": "https://energienerds.nl/index.php/2026/12/27/energiebelasting-netbeheerkosten-2027",
       "collected_on": "2026-12-28"
+    },
+    {
+      "id": "dd14284bbc34b9f5b40c",
+      "title": "插入式太阳能或带存储功能的插入式太阳能对我来说值得吗？ 2027 年 1 月",
+      "source": "Balkon.Solar",
+      "published": "Mon, 28 Dec 2026 10:03:45 +0000",
+      "category": "竞品动态",
+      "region": "德国",
+      "summary": "使用带或不带存储的插入式太阳能的原因有很多：为能源转型做出贡献，或借助带有应急电源插座的插入式存储来为停电做好准备。但我也可以用它省钱吗？简短版：是的！每个人都可以通过插入式太阳能省钱。在所有场景中，e具体参数、价格和上市时间请以原文为准。",
+      "meaning": "用于跟踪友商产品、渠道、价格和软件生态变化。",
+      "url": "https://balkon.solar/news/2026/12/28/lohnt-sich-steckersolar-oder-steckersolar-mit-speicher-fuer-mich-januar-2027/",
+      "collected_on": "2026-12-29"
+    },
+    {
+      "id": "f9cf850860878bd724e1",
+      "title": "销售家用电池不存在不公平商业行为，消费者不会从法院获得10,515欧元返还",
+      "source": "Solar Magazine",
+      "published": "Mon, 28 Dec 2026 07:24:15 GMT",
+      "category": "竞品动态",
+      "region": "荷兰",
+      "summary": "一名消费者因家用电池故障要求赔偿 10,500 多欧元，但被格尔德兰地方法院驳回。由于缺少因果关系，他对不公平贸易行为的呼吁失败了。具体参数、价格和上市时间请以原文为准。",
+      "meaning": "用于跟踪友商产品、渠道、价格和软件生态变化。",
+      "url": "https://solarmagazine.nl/nieuws-zonne-energie/i45688/geen-oneerlijke-handelspraktijk-bij-verkoop-thuisbatterij-consument-krijgt-10-515-euro-niet-terug-van-rechtbank",
+      "collected_on": "2026-12-29"
+    },
+    {
+      "id": "2ba5ae167036f7fcff90",
+      "title": "Run on Flevoland 家用电池补贴预计将于 1 月 12 日星期二上午 9 点开放",
+      "source": "Solar Magazine",
+      "published": "Mon, 28 Dec 2026 07:23:55 GMT",
+      "category": "竞品动态",
+      "region": "荷兰",
+      "summary": "从 2027 年 1 月 12 日星期二上午 9:00 起，弗莱福兰居民可以再次申请家用电池补贴。 2027 年，该省将再次为此提供 875,000 欧元。具体参数、价格和上市时间请以原文为准。",
+      "meaning": "用于跟踪友商产品、渠道、价格和软件生态变化。",
+      "url": "https://solarmagazine.nl/nieuws-zonne-energie/i45687/run-op-flevolandse-subsidiepot-thuisbatterij-verwacht-subsidieloket-opent-dinsdag-12-januari-om-9-uur",
+      "collected_on": "2026-12-29"
+    },
+    {
+      "id": "fe45e8c92f202be06fe2",
+      "title": "家用电池收集集体计划略有改变，参与仍然是自愿的",
+      "source": "Solar Magazine",
+      "published": "Mon, 28 Dec 2026 07:22:55 GMT",
+      "category": "竞品动态",
+      "region": "荷兰",
+      "summary": "预计生产商从 2027 年 4 月起才能在新的工业电池收集集体中注册。此前，注册是从当年 1 月 1 日开始。具体参数、价格和上市时间请以原文为准。",
+      "meaning": "用于跟踪友商产品、渠道、价格和软件生态变化。",
+      "url": "https://solarmagazine.nl/nieuws-zonne-energie/i45685/planning-inzamelcollectief-thuisbatterijen-licht-verschoven-deelname-blijft-vrijwillig",
+      "collected_on": "2026-12-29"
     }
   ]
 }
