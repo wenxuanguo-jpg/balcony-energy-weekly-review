@@ -2,9 +2,9 @@
   "report_date": "2027-01-04",
   "week_start": "2026-12-28",
   "week_end": "2027-01-03",
-  "updated_at": "2026-12-29T10:53:14.900902+08:00",
+  "updated_at": "2026-12-30T09:17:28.147775+08:00",
   "preview": false,
-  "item_count": 6,
+  "item_count": 13,
   "collection_issue_count": 0,
   "items": [
     {
@@ -78,6 +78,90 @@
       "meaning": "用于跟踪友商产品、渠道、价格和软件生态变化。",
       "url": "https://solarmagazine.nl/nieuws-zonne-energie/i45685/planning-inzamelcollectief-thuisbatterijen-licht-verschoven-deelname-blijft-vrijwillig",
       "collected_on": "2026-12-29"
+    },
+    {
+      "id": "ec994e13e46deb029aab",
+      "title": "电加热元件市场概况",
+      "source": "pv magazine Deutschland",
+      "published": "Tue, 29 Dec 2026 09:36:16 +0000",
+      "category": "家庭能源管理",
+      "region": "德国",
+      "summary": "电加热元件有助于更好地利用建筑物中的光伏发电。关键是加热元件、功率控制器、存储和能源管理是否能够结合在一起。光伏杂志市场概述有助于您的选择。我们还讨论了它们如何与热泵一起使用以及节约效果如何。具体参数、价格和上市时间请以原文为准。",
+      "meaning": "体现储能与光伏、热泵、充电桩及第三方接口的联动能力。",
+      "url": "https://www.pv-magazine.de/2026/12/29/marktuebersicht-elektrische-heizstaebe-2/",
+      "collected_on": "2026-12-30"
+    },
+    {
+      "id": "110888ad41dbb7fc3955",
+      "title": "Velka Botička 网络费用改革遭到太阳能和储能行业的批评 2026 年 12 月 28 日 - 太阳能和电池行业联邦协会怀疑向现有系统收取罚款的合法性，并预计 K",
+      "source": "photovoltaik",
+      "published": "2026-12-28T15:45:00Z",
+      "category": "存量光伏改造",
+      "region": "德国",
+      "summary": "中文摘要生成失败，待人工确认。",
+      "meaning": "降低已有光伏用户后装电池的成本和安装门槛。",
+      "url": "https://www.photovoltaik.eu/foerderung/netzentgeltreform-stoesst-auf-kritik-der-solar-und-speicherbranche",
+      "collected_on": "2026-12-30"
+    },
+    {
+      "id": "d4e424df7472a73b8345",
+      "title": "2026 年太阳能年鉴：英国太阳能打破记录，阳台光伏开辟新市场",
+      "source": "pv magazine Global（区域补充）",
+      "published": "Tue, 29 Dec 2026 10:00:00 +0000",
+      "category": "政策法规",
+      "region": "英国",
+      "summary": "英国太阳能在 2026 年打破了新纪录，政府拍卖获得了 4.9 吉瓦的装机容量，屋顶安装量激增，阳台光伏在英国变得合法。插电式太阳能的到来为家庭带来了新的机会，而大型太阳能加存储项目和不断增长的电池采用增强了市场，尽管电网连接具体参数、价格和上市时间请以原文为准。",
+      "meaning": "可能改变安装、并网、租赁住房和产品认证要求。",
+      "url": "https://www.pv-magazine.com/2026/12/29/solar-yearbook-2026-uk-solar-breaks-records-as-balcony-pv-opens-new-market/",
+      "collected_on": "2026-12-30"
+    },
+    {
+      "id": "e476de03a01d2541faeb",
+      "title": "2026 年插电式太阳能如何激发美国人的想象力",
+      "source": "pv magazine Global（区域补充）",
+      "published": "Tue, 29 Dec 2026 08:20:39 +0000",
+      "category": "政策法规",
+      "region": "全球/未标注",
+      "summary": "...授权插入式太阳能设备已在 36 个州推出。十月份出台了一项制定国家插电式太阳能规则的法案。虽然其中许多努力在……中失败了……《插电式太阳能如何在 2026 年激发美国人的想象力》一文首先出现在光伏杂志《Global》上。具体参数、价格和上市时间请以原文为准。",
+      "meaning": "可能改变安装、并网、租赁住房和产品认证要求。",
+      "url": "https://www.pv-magazine.com/2026/12/29/how-plug-in-solar-captured-the-american-imagination-in-2026/",
+      "collected_on": "2026-12-30"
+    },
+    {
+      "id": "68ae5c5a641dc0731ffe",
+      "title": "承诺的家用电池现金返还和增值税退税未兑现，法官退还消费者钱",
+      "source": "Solar Magazine",
+      "published": "Tue, 29 Dec 2026 07:23:56 GMT",
+      "category": "竞品动态",
+      "region": "荷兰",
+      "summary": "家用电池供应商必须向消费者偿还 10,587.50 欧元的购买价格。阿姆斯特丹地方法院裁定，该协议是在法外合法解除的。具体参数、价格和上市时间请以原文为准。",
+      "meaning": "用于跟踪友商产品、渠道、价格和软件生态变化。",
+      "url": "https://solarmagazine.nl/nieuws-zonne-energie/i45696/beloofde-cashback-en-btw-teruggave-thuisbatterij-blijft-uit-rechter-geeft-consument-geld-terug",
+      "collected_on": "2026-12-30"
+    },
+    {
+      "id": "4ac3afc1c444cdc9dc1b",
+      "title": "SolarPower Europe提倡对家用电池、插入式太阳能电池板和能源部件采取紧急措施",
+      "source": "Solar Magazine",
+      "published": "Tue, 29 Dec 2026 07:22:50 GMT",
+      "category": "竞品动态",
+      "region": "欧洲",
+      "summary": "SolarPower Europe 和包括 Holland Solar 在内的 21 个国家行业协会呼吁欧盟能源部长在一年内加快太阳能电池板、家用电池和电气化的推广。具体参数、价格和上市时间请以原文为准。",
+      "meaning": "用于跟踪友商产品、渠道、价格和软件生态变化。",
+      "url": "https://solarmagazine.nl/nieuws-zonne-energie/i45693/solarpower-europe-bepleit-noodmaatregelen-voor-thuisbatterijen-stekkerzonnepanelen-en-energiedelen",
+      "collected_on": "2026-12-30"
+    },
+    {
+      "id": "abb7ba23a825e4c09599",
+      "title": "美国住宅太阳能市场又面临一年的整合",
+      "source": "pv magazine Global（区域补充）",
+      "published": "Tue, 29 Dec 2026 14:00:00 +0000",
+      "category": "家庭能源管理",
+      "region": "全球/未标注",
+      "summary": "行业专家预计，电池主导的销售、服务收入、虚拟发电厂和人工智能将在 2027 年重塑美国住宅太阳能市场，而需求疲软、安装失败和融资限制将继续对该行业造成压力。美国住宅太阳能市场面临又一年的整合具体参数、价格和上市时间请以原文为准。",
+      "meaning": "体现储能与光伏、热泵、充电桩及第三方接口的联动能力。",
+      "url": "https://www.pv-magazine.com/2026/12/29/us-residential-solar-market-faces-another-year-of-consolidation/",
+      "collected_on": "2026-12-30"
     }
   ]
 }
