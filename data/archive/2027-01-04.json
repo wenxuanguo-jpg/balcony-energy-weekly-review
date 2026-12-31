@@ -2,9 +2,9 @@
   "report_date": "2027-01-04",
   "week_start": "2026-12-28",
   "week_end": "2027-01-03",
-  "updated_at": "2026-12-30T09:17:28.147775+08:00",
+  "updated_at": "2026-12-31T08:58:36.210847+08:00",
   "preview": false,
-  "item_count": 13,
+  "item_count": 15,
   "collection_issue_count": 0,
   "items": [
     {
@@ -162,6 +162,30 @@
       "meaning": "体现储能与光伏、热泵、充电桩及第三方接口的联动能力。",
       "url": "https://www.pv-magazine.com/2026/12/29/us-residential-solar-market-faces-another-year-of-consolidation/",
       "collected_on": "2026-12-30"
+    },
+    {
+      "id": "4e9871575e9cba9b1778",
+      "title": "2026年年度回顾：光伏扩张讨论：“太阳能正在渗透到本地网络”",
+      "source": "pv magazine Deutschland",
+      "published": "Wed, 30 Dec 2026 07:04:00 +0000",
+      "category": "市场数据",
+      "region": "德国",
+      "summary": "E3/DC 董事总经理 Andreas Piepenbrink 反驳了光伏屋顶系统尤其会使网络过载的理论。在采访中，他解释了为什么 110,000 个系统的电压测量表明有关上网电价和直接营销的争论是错误的，以及他在能源共享中看到了哪些机会。具体参数、价格和上市时间请以原文为准。",
+      "meaning": "可用于判断家庭储能渗透率、配置比例和渠道需求变化。",
+      "url": "https://www.pv-magazine.de/2026/12/30/jahresrueckblick-2026-diskussion-um-photovoltaik-zubau-der-solarstrom-versickert-im-ortsnetz/",
+      "collected_on": "2026-12-31"
+    },
+    {
+      "id": "6e7167e181e456e567cd",
+      "title": "三分之一的消费者希望购买具有停电应急电源功能的家用电池",
+      "source": "Solar Magazine",
+      "published": "Wed, 30 Dec 2026 07:23:45 GMT",
+      "category": "竞品动态",
+      "region": "荷兰",
+      "summary": "超过四分之一的荷兰人不想完全摆脱天然气，因为担心长期停电。三分之一的人想购买带有应急电源的家用电池。具体参数、价格和上市时间请以原文为准。",
+      "meaning": "用于跟踪友商产品、渠道、价格和软件生态变化。",
+      "url": "https://solarmagazine.nl/nieuws-zonne-energie/i45704/1-op-3-consumenten-wil-thuisbatterij-met-noodstroomfunctie-kopen-voor-stroomuitval",
+      "collected_on": "2026-12-31"
     }
   ]
 }
