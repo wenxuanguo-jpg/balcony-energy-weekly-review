@@ -2,9 +2,9 @@
   "report_date": "2027-01-04",
   "week_start": "2026-12-28",
   "week_end": "2027-01-03",
-  "updated_at": "2026-12-31T08:58:36.210847+08:00",
+  "updated_at": "2027-01-01T09:20:09.384015+08:00",
   "preview": false,
-  "item_count": 15,
+  "item_count": 16,
   "collection_issue_count": 0,
   "items": [
     {
@@ -186,6 +186,18 @@
       "meaning": "用于跟踪友商产品、渠道、价格和软件生态变化。",
       "url": "https://solarmagazine.nl/nieuws-zonne-energie/i45704/1-op-3-consumenten-wil-thuisbatterij-met-noodstroomfunctie-kopen-voor-stroomuitval",
       "collected_on": "2026-12-31"
+    },
+    {
+      "id": "baa1db9cd87be6f1c218",
+      "title": "通过公寓楼中的热泵实现 A 级能效",
+      "source": "pv magazine Deutschland",
+      "published": "Thu, 31 Dec 2026 12:01:00 +0000",
+      "category": "上网卖电",
+      "region": "德国",
+      "summary": "与单户住宅相比，将公寓楼的供暖系统转换为热泵通常更复杂且需要更长的时间。但时间已经不多了。供暖补贴正在下降，EEG 的修订威胁到租户用电概念。幸运的是，许多解决方案可以快速实施。具体参数、价格和上市时间请以原文为准。",
+      "meaning": "关注家庭设备参与聚合交易和直接售电的可行性。",
+      "url": "https://www.pv-magazine.de/2026/12/31/effizienzklasse-a-durch-waermepumpen-im-mehrfamilienhaus/",
+      "collected_on": "2027-01-01"
     }
   ]
 }
